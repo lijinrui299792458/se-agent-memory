@@ -1,0 +1,9 @@
+﻿model,split by,subset,baseline,inline_gen,inline_use
+gpt5,baseline,passed,82.7% (249/301),84.4% (254/301),88.4% (266/301)
+gpt5,baseline,failed,9.8% (42/430),9.1% (39/430),8.6% (37/430)
+gpt5,inline_gen,passed,80.2% (235/293),100.0% (293/293),89.4% (262/293)
+gpt5,inline_gen,failed,12.8% (56/438),0.0% (0/438),9.4% (41/438)
+glm47,baseline,passed,87.2% (246/282),90.1% (254/282),88.7% (250/282)
+glm47,baseline,failed,8.9% (40/449),10.5% (47/449),9.6% (43/449)
+glm47,inline_gen,passed,83.7% (252/301),100.0% (301/301),89.0% (268/301)
+glm47,inline_gen,failed,7.9% (34/430),0.0% (0/430),5.8% (25/430)

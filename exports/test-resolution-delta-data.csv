@@ -1,0 +1,19 @@
+﻿model,model_label,method,method_label,variant,variant_label,source_group,source_label,subset_size,current_resolution_rate,baseline_resolution_rate,delta_percentage_points
+ds32,DeepSeek-V3.2,mem,Post-hoc,exact_195,Full,source_not_pass,Source fail,118,42.3728813559322,38.983050847457626,3.3898305084745743
+ds32,DeepSeek-V3.2,mem,Post-hoc,exact_195,Full,source_pass,Source pass,77,53.246753246753244,57.142857142857146,-3.8961038961039023
+ds32,DeepSeek-V3.2,mem,Post-hoc,sim66_146,High,source_not_pass,Source fail,105,42.857142857142854,39.04761904761905,3.809523809523803
+ds32,DeepSeek-V3.2,mem,Post-hoc,sim66_146,High,source_pass,Source pass,41,60.97560975609756,43.90243902439025,17.073170731707314
+ds32,DeepSeek-V3.2,mem,Post-hoc,random_300,Random,source_not_pass,Source fail,193,43.523316062176164,38.86010362694301,4.663212435233156
+ds32,DeepSeek-V3.2,mem,Post-hoc,random_300,Random,source_pass,Source pass,107,43.925233644859816,41.12149532710281,2.803738317757009
+ds32,DeepSeek-V3.2,inline_use,In-Traj,exact_195,Full,source_not_pass,Source fail,139,40.28776978417266,44.60431654676259,-4.31654676258993
+ds32,DeepSeek-V3.2,inline_use,In-Traj,exact_195,Full,source_pass,Source pass,56,46.42857142857143,50.0,-3.5714285714285694
+ds32,DeepSeek-V3.2,inline_use,In-Traj,sim66_146,High,source_not_pass,Source fail,120,40.833333333333336,37.5,3.3333333333333357
+ds32,DeepSeek-V3.2,inline_use,In-Traj,sim66_146,High,source_pass,Source pass,26,65.38461538461539,53.84615384615385,11.53846153846154
+ds32,DeepSeek-V3.2,inline_use,In-Traj,random_300,Random,source_not_pass,Source fail,213,43.1924882629108,37.08920187793427,6.103286384976528
+ds32,DeepSeek-V3.2,inline_use,In-Traj,random_300,Random,source_pass,Source pass,87,51.724137931034484,45.97701149425287,5.747126436781613
+ds32,DeepSeek-V3.2,std,Raw-Traj,exact_195,Full,source_not_pass,Source fail,118,15.254237288135593,38.983050847457626,-23.728813559322035
+ds32,DeepSeek-V3.2,std,Raw-Traj,exact_195,Full,source_pass,Source pass,77,12.987012987012987,57.142857142857146,-44.15584415584416
+ds32,DeepSeek-V3.2,std,Raw-Traj,sim66_146,High,source_not_pass,Source fail,105,5.714285714285714,39.04761904761905,-33.333333333333336
+ds32,DeepSeek-V3.2,std,Raw-Traj,sim66_146,High,source_pass,Source pass,41,21.951219512195124,43.90243902439025,-21.951219512195124
+ds32,DeepSeek-V3.2,std,Raw-Traj,random_300,Random,source_not_pass,Source fail,193,18.65284974093264,38.86010362694301,-20.207253886010367
+ds32,DeepSeek-V3.2,std,Raw-Traj,random_300,Random,source_pass,Source pass,107,19.626168224299064,41.12149532710281,-21.495327102803742

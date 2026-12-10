@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Handle initialFetch in device update events",
+    "content": "CryptoEvent.DevicesUpdated event handler signature is (users: string[], initialFetch: boolean). Always return early when initialFetch === true to prevent notifications during initial device sync. The initialFetch flag indicates the first device load for a user."
+  },
+  {
+    "title": "Access device list via MatrixClient",
+    "content": "Use MatrixClient.getStoredDevicesForUser(userId) to access cryptography user-device API (delegates to crypto.getStoredDevicesForUser). This returns DeviceInfo[] which maps to the Map<userId, Map<deviceId, Device>> structure mentioned in requirements."
+  },
+  {
+    "title": "Device notification classification logic",
+    "content": "DeviceListener distinguishes old vs new unverified devices using ourDeviceIdsAtStart Set. Old devices → bulk toast ('You have unverified sessions'), New devices → individual toast ('New login. Was this you?'). Current device ID and dismissed devices are excluded from both sets."
+  },
+  {
+    "title": "Populate device set after initial fetch",
+    "content": "When CryptoEvent.DevicesUpdated fires with initialFetch=true, populate ourDeviceIdsAtStart AFTER the fetch (in DevicesUpdated handler) not before (in WillUpdateDevices). This ensures ourDeviceIdsAtStart reflects the complete device set seen at startup."
+  },
+  {
+    "title": "Force refresh pattern for cached data",
+    "content": "Add forceRefresh parameter to caching methods like ensureDeviceIdsAtStartPopulated() to allow refreshing stale data after async operations. Use when data might have been incompletely loaded earlier in the flow."
+  },
+  {
+    "title": "Hide device toasts when cross-signing not ready",
+    "content": "When cross-signing is not ready (crossSigningReady === false), hide all device toasts (both bulk and individual) because user cannot verify or dismiss devices. Clear displayingToastsForDeviceIds set to avoid stale state."
+  },
+  {
+    "title": "Filter events for current user only",
+    "content": "In onDevicesUpdated and onWillUpdateDevices, always check if users.includes(currentUserId) before processing. This prevents unnecessary work and incorrect notifications for other users' device changes."
+  },
+  {
+    "title": "Mock device list in tests via MatrixClient",
+    "content": "Mock crypto.deviceList.getStoredDevicesForUser() in tests or use MatrixClient.getStoredDevicesForUser() which delegates to crypto. The CryptoApi interface doesn't expose deviceList, but MatrixClient provides access via delegation."
+  },
+  {
+    "title": "Check device verification status robustly",
+    "content": "Device verification status from getDeviceVerificationStatus() can be null or undefined. Treat device as unverified when status is falsy OR when crossSigningVerified !== true. This handles API variations and edge cases."
+  }
+]

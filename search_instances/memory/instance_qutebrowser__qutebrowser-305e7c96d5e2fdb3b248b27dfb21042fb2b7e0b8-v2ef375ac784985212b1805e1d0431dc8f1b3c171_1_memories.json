@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Completion model pattern structure",
+    "content": "Completion models in qutebrowser follow a specific pattern: functions take an `info` parameter (with `win_id` attribute) and return a CompletionModel with ListCategory objects. Each category contains tuples of (name, description, misc_field). Categories are added using `model.add_category(listcategory.ListCategory(name, items, sort=False))`."
+  },
+  {
+    "title": "Command decorator for completion",
+    "content": "Command argument decorators: use `@cmdutils.argument('argname', completion=miscmodels.function_name)` to register completion functions. Replace static `choices=['...']` with dynamic completion models for better UX. The decorator must come after `@cmdutils.register()` and before the function definition."
+  },
+  {
+    "title": "Tab entry format conventions",
+    "content": "Tab completion entries must use 1-based indexing with format `<win_id>/<tab_index+1>`. The category key should be the string form of `info.win_id`. Example: `tabs.append(('{}/{}'.format(win_id, idx + 1), url, title))` where `idx` is 0-based from loop."
+  },
+  {
+    "title": "None values in completion tuples",
+    "content": "In completion models, `None` values in tuple entries are converted to empty strings by QStandardItem. When testing, expect `''` instead of `None` for the third field. Example: entry `('last', 'description', None)` becomes `('last', 'description', '')` when retrieved from model."
+  },
+  {
+    "title": "Testing completion models pattern",
+    "content": "Testing completion models: use `_check_completions(model, expected_dict)` helper where `expected_dict` maps category names to lists of (name, desc, misc) tuples. Always call `qtmodeltester.check(model)` and `model.set_pattern('')` before verification. Tests use fixtures: `fake_web_tab`, `tabbed_browser_stubs`, `info`."
+  },
+  {
+    "title": "Tabbed-browser access via objreg",
+    "content": "Access tabbed-browser for specific window using: `objreg.get('tabbed-browser', scope='window', window=win_id)`. Always check `if tabbed_browser.shutting_down: return model` to handle edge cases. Tab count: `tabbed_browser.widget.count()`. Tab access: `tabbed_browser.widget.widget(idx)`. Title: `tabbed_browser.widget.page_title(idx)`."
+  }
+]

@@ -1,0 +1,27 @@
+\begingroup
+\fontsize{9pt}{10.5pt}\selectfont
+\setlength{\tabcolsep}{2.0pt}
+\begin{longtable}{@{}llrrrrrrrr@{}}
+\caption{Same-task results on baseline-defined pass/fail subsets for Gemini-3-Pro.}\label{tab:supp-same-task-pass-fail-gemini}\\
+\toprule
+Setting & Method & Eval./Total & Pass/Total & Rate (\%) & F/E/U & Rounds & Pass rounds & Mem $\geq 1$ & Mean mem. \\
+\midrule
+\endfirsthead
+\toprule
+Setting & Method & Eval./Total & Pass/Total & Rate (\%) & F/E/U & Rounds & Pass rounds & Mem $\geq 1$ & Mean mem. \\
+\midrule
+\endhead
+\midrule
+\multicolumn{10}{r}{\fontsize{9pt}{10.5pt}\selectfont Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Pass & Baseline & 305/305 & 273/305 & 89.5 & 32/0/0 & 38.35 & 37.74 & 0 (0.0\%) & 0.00 \\
+Pass & Post-hoc & 305/305 & 279/305 & 91.5 & 26/0/0 & 34.86 & 34.13 & 305 (100.0\%) & 3.70 \\
+Pass & Raw-Traj & 305/305 & 302/305 & 99.0 & 3/0/0 & 28.02 & 28.07 & 305 (100.0\%) & 78.14 \\
+\addlinespace[2pt]
+Fail & Baseline & 426/426 & 37/426 & 8.7 & 389/0/0 & 45.38 & 42.38 & 0 (0.0\%) & 0.00 \\
+Fail & Post-hoc & 426/426 & 31/426 & 7.3 & 395/0/0 & 42.15 & 39.97 & 426 (100.0\%) & 3.99 \\
+Fail & Raw-Traj & 426/426 & 6/426 & 1.4 & 420/0/0 & 32.72 & 31.33 & 426 (100.0\%) & 93.47 \\
+\end{longtable}
+\endgroup

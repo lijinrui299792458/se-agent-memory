@@ -1,0 +1,29 @@
+\begingroup
+\fontsize{9pt}{10.5pt}\selectfont
+\setlength{\tabcolsep}{2.0pt}
+\begin{longtable}{@{}llrrrrrrrr@{}}
+\caption{Same-task results on baseline-defined pass/fail subsets for GLM-4.7.}\label{tab:supp-same-task-pass-fail-glm47}\\
+\toprule
+Setting & Method & Eval./Total & Pass/Total & Rate (\%) & F/E/U & Rounds & Pass rounds & Mem $\geq 1$ & Mean mem. \\
+\midrule
+\endfirsthead
+\toprule
+Setting & Method & Eval./Total & Pass/Total & Rate (\%) & F/E/U & Rounds & Pass rounds & Mem $\geq 1$ & Mean mem. \\
+\midrule
+\endhead
+\midrule
+\multicolumn{10}{r}{\fontsize{9pt}{10.5pt}\selectfont Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Pass & Baseline & 282/282 & 246/282 & 87.2 & 36/0/0 & 83.32 & 82.83 & 0 (0.0\%) & 0.00 \\
+Pass & Post-hoc & 282/282 & 262/282 & 92.9 & 20/0/0 & 73.84 & 73.06 & 282 (100.0\%) & 5.45 \\
+Pass & In-Traj & 282/282 & 250/282 & 88.7 & 31/1/0 & 77.67 & 76.85 & 215 (76.2\%) & 1.82 \\
+Pass & Raw-Traj & 282/282 & 279/282 & 98.9 & 3/0/0 & 37.03 & 37.02 & 282 (100.0\%) & 163.10 \\
+\addlinespace[2pt]
+Fail & Baseline & 449/449 & 40/449 & 8.9 & 380/2/27 & 94.55 & 90.67 & 0 (0.0\%) & 0.00 \\
+Fail & Post-hoc & 449/449 & 36/449 & 8.0 & 393/0/20 & 84.73 & 81.03 & 446 (99.3\%) & 6.01 \\
+Fail & In-Traj & 449/449 & 43/449 & 9.6 & 388/0/18 & 87.44 & 83.98 & 350 (78.0\%) & 2.37 \\
+Fail & Raw-Traj & 449/449 & 4/449 & 0.9 & 423/0/22 & 47.80 & 70.50 & 448 (99.8\%) & 188.63 \\
+\end{longtable}
+\endgroup

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "SSH option types resolution strategy",
+    "content": "SSH connection plugin distinguishes between two types of options: SSH-specific options (ssh_args, retries, control_path, etc.) use get_option() for proper precedence; generic connection options (port, remote_user, private_key_file, timeout) continue to use self._play_context as they are already resolved before being passed to the plugin."
+  },
+  {
+    "title": "SSH connection __init__ option resolution",
+    "content": "When modifying SSH connection plugin to use get_option(), ensure the __init__ method uses self.get_option('control_path') and self.get_option('control_path_dir') instead of C.ANSIBLE_SSH_CONTROL_PATH and C.ANSIBLE_SSH_CONTROL_PATH_DIR constants."
+  },
+  {
+    "title": "SSH retry decorator uses get_option",
+    "content": "The _ssh_retry decorator must use self.get_option('retries') instead of C.ANSIBLE_SSH_RETRIES constant to respect proper configuration precedence."
+  },
+  {
+    "title": "SSH _build_command option resolution",
+    "content": "In _build_command method, SSH-specific options (sftp_batch_mode, host_key_checking, ssh_common_args, *_extra_args) must use self.get_option() instead of constants like C.DEFAULT_SFTP_BATCH_MODE or C.HOST_KEY_CHECKING."
+  },
+  {
+    "title": "SSH file transport option resolution",
+    "content": "The _file_transport_command method must use self.get_option('transfer_method') and self.get_option('scp_if_ssh') instead of C.DEFAULT_SCP_IF_SSH constant to ensure proper precedence."
+  },
+  {
+    "title": "SSH reset socket verification",
+    "content": "Enhance the reset() method to check for socket existence using os.path.exists() and emit debug messages via display.debug() or display.vvv() when ControlPath does not exist or ControlPersist is not enabled."
+  },
+  {
+    "title": "SSH plugin documentation YAML format",
+    "content": "When adding new options to SSH connection plugin DOCUMENTATION, ensure proper YAML formatting with correct indentation for vars, env, ini sections and version_added fields."
+  },
+  {
+    "title": "Verify SSH constants removal",
+    "content": "After modifying SSH connection plugin, verify no SSH-specific constants (C.ANSIBLE_SSH_*, C.DEFAULT_SFTP_BATCH_MODE, C.DEFAULT_SCP_IF_SSH, C.HOST_KEY_CHECKING) remain in the code using grep -n 'C\\.' command."
+  },
+  {
+    "title": "PlayContext vs get_option() usage",
+    "content": "Generic connection options (port, remote_user, private_key_file, timeout) should continue using self._play_context because PlayContext already resolves these from CLI, config, environment, and vars before passing to the connection plugin."
+  },
+  {
+    "title": "Test SSH connection plugin changes",
+    "content": "Run existing unit tests with 'python -m pytest test/units/plugins/connection/test_ssh.py -v' after making changes to SSH connection plugin to ensure backward compatibility."
+  }
+]

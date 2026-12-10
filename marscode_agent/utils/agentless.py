@@ -1,0 +1,100 @@
+agentless = [
+    "sphinx-doc__sphinx-8721",
+    "django__django-11422",
+    "sympy__sympy-14774",
+    "django__django-14915",
+    "sympy__sympy-17022",
+    "django__django-16046",
+    "django__django-11583",
+    "astropy__astropy-12907",
+    "scikit-learn__scikit-learn-13779",
+    "matplotlib__matplotlib-23964",
+    "django__django-14787",
+    "django__django-16595",
+    "django__django-13230",
+    "django__django-11179",
+    "pytest-dev__pytest-11143",
+    "sympy__sympy-24213",
+    "django__django-13710",
+    "psf__requests-863",
+    "django__django-13315",
+    "pytest-dev__pytest-7373",
+    "sympy__sympy-18057",
+    "pytest-dev__pytest-5227",
+    "psf__requests-2317",
+    "django__django-13933",
+    "django__django-16527",
+    "pytest-dev__pytest-5692",
+    "mwaskom__seaborn-3010",
+    "psf__requests-2674",
+    "django__django-12700",
+    "django__django-11039",
+    "sphinx-doc__sphinx-8713",
+    "sphinx-doc__sphinx-8595",
+    "sympy__sympy-13480",
+    "sympy__sympy-21847",
+    "scikit-learn__scikit-learn-11281",
+    "scikit-learn__scikit-learn-25570",
+    "django__django-14238",
+    "django__django-14855",
+    "django__django-15814",
+    "scikit-learn__scikit-learn-15535",
+    "sympy__sympy-22714",
+    "sympy__sympy-24066",
+    "django__django-14752",
+    "sympy__sympy-20212",
+    "mwaskom__seaborn-3190",
+    "django__django-16255",
+    "django__django-12915",
+    "sympy__sympy-12481",
+    "django__django-15851",
+    "pylint-dev__pylint-6506",
+    "django__django-16873",
+    "pytest-dev__pytest-7432",
+    "django__django-10914",
+    "scikit-learn__scikit-learn-12471",
+    "django__django-11133",
+    "django__django-13590",
+    "django__django-16379",
+    "matplotlib__matplotlib-24149",
+    "django__django-11049",
+    "sympy__sympy-24152",
+    "django__django-14382",
+    "pytest-dev__pytest-5495",
+    "django__django-11099",
+    "django__django-13028",
+    "django__django-13658",
+    "django__django-16139",
+    "scikit-learn__scikit-learn-10297",
+    "django__django-12284",
+    "matplotlib__matplotlib-24970",
+    "pydata__xarray-5131",
+    "matplotlib__matplotlib-23913",
+    "django__django-12497",
+    "matplotlib__matplotlib-26020",
+    "django__django-11848",
+    "django__django-15347",
+    "sympy__sympy-17655",
+    "sympy__sympy-24909",
+    "sympy__sympy-21614",
+    "psf__requests-3362",
+    "scikit-learn__scikit-learn-13439",
+    "scikit-learn__scikit-learn-14894",
+    "django__django-12983"
+  ]
+
+import os
+import json
+# 读一个json文件
+def read_json_file(file_path):
+    filtered = []
+    with open(file_path, 'r') as file:
+        data = json.load(file)
+        for d in data:
+            if d["instance_id"] in set(agentless):
+                filtered.append(d)
+    print(len(filtered))
+    json.dump(filtered, open(os.path.expanduser("./marscode_agent/data/agentless.json"), "w"), indent=4)
+
+read_json_file(os.path.expanduser("./marscode_agent/data/swebench-lite.json"))
+    

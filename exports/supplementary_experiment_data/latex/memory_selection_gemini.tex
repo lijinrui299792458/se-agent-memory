@@ -1,0 +1,38 @@
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{@{}llrrrrrr@{}}
+\caption{Memory-selection experiment results for Gemini-3-Pro.}\label{tab:supp-memory-selection-gemini}\\
+\toprule
+Subset & Method & Passed/Total & Resol. (\%) & Rounds & Pass rounds & Mem $\geq 1$ & Mean mem. \\
+\midrule
+\endfirsthead
+\toprule
+Subset & Method & Passed/Total & Resol. (\%) & Rounds & Pass rounds & Mem $\geq 1$ & Mean mem. \\
+\midrule
+\endhead
+\midrule
+\multicolumn{8}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Full-Coverage & Baseline & 100/195 & 51.3 & 36.90 & 39.24 & 0 (0.0\%) & 0.00 \\
+Full-Coverage & Post-hoc & 97/195 & 49.7 & 37.75 & 34.07 & 195 (100.0\%) & 3.87 \\
+Full-Coverage & In-Traj & --/195 & -- & -- & -- & 26 (13.3\%) & 0.15 \\
+Full-Coverage & Raw-Traj & 95/195 & 48.7 & 32.83 & 29.40 & 195 (100.0\%) & 88.76 \\
+High-Coverage & Baseline & 56/146 & 38.4 & 40.25 & 37.52 & 0 (0.0\%) & 0.00 \\
+High-Coverage & Post-hoc & 59/146 & 40.4 & 43.82 & 37.78 & 146 (100.0\%) & 4.25 \\
+High-Coverage & In-Traj & --/146 & -- & -- & -- & 18 (12.3\%) & 0.13 \\
+High-Coverage & Raw-Traj & 62/146 & 42.5 & 37.63 & 35.03 & 146 (100.0\%) & 99.62 \\
+Multi-Coverage & Baseline & 34/74 & 45.9 & 36.85 & 34.18 & 0 (0.0\%) & 0.00 \\
+Multi-Coverage & Post-hoc & 35/74 & 47.3 & 36.39 & 31.54 & 74 (100.0\%) & 19.31 \\
+Multi-Coverage & In-Traj & --/74 & -- & -- & -- & 32 (43.2\%) & 0.64 \\
+Random & Baseline & 151/300 & 50.3 & 41.29 & 37.54 & 0 (0.0\%) & 0.00 \\
+Random & Post-hoc & 140/300 & 46.7 & 39.51 & 35.29 & 300 (100.0\%) & 3.86 \\
+Random & In-Traj & --/300 & -- & -- & -- & 41 (13.7\%) & 0.16 \\
+Random & Raw-Traj & 142/300 & 47.3 & 36.71 & 32.98 & 300 (100.0\%) & 82.38 \\
+Multi-Random & Baseline & 123/300 & 41.0 & 44.26 & 38.34 & 0 (0.0\%) & 0.00 \\
+Multi-Random & Post-hoc & 128/300 & 42.7 & 41.85 & 37.47 & 300 (100.0\%) & 23.62 \\
+Multi-Random & In-Traj & --/300 & -- & -- & -- & 183 (61.0\%) & 1.02 \\
+\end{longtable}
+\endgroup

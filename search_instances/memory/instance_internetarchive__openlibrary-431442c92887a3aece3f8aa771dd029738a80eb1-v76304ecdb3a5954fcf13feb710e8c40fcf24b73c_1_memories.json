@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Luqum whitespace handling",
+    "content": "Luqum parse trees store whitespace in `head` and `tail` attributes of nodes. For nodes with an `expr` attribute (like SearchField), whitespace is also stored in `expr.tail`. When replacing nodes, these attributes must be copied to preserve formatting."
+  },
+  {
+    "title": "Luqum children container types",
+    "content": "Luqum tree node types use different container types for children: BaseOperation uses tuple, while Group and Unary use list. When manipulating children, preserve the original container type to avoid type errors."
+  },
+  {
+    "title": "Luqum utilities location",
+    "content": "Luqum query utilities and tests are located in `/app/openlibrary/solr/query_utils.py` and `/app/openlibrary/tests/solr/test_query_utils.py`. Key functions include luqum_parser, luqum_traverse, luqum_remove_child, and luqum_replace_child."
+  },
+  {
+    "title": "Tree test normalization pattern",
+    "content": "When testing tree manipulation functions with string output, normalize whitespace using `' '.join(result.split())` for comparison to handle formatting differences between expected and actual results."
+  }
+]

@@ -1,0 +1,22 @@
+﻿study,study_label,model,model_label,subset,subset_label,subset_size,subject_file,split_basis,defining_run
+memory_selection,Memory-selection subsets,gpt5,GPT-5,exact_195,Exact match,195,subjects/memory_link_exact_195.json,memory-selection link file,
+memory_selection,Memory-selection subsets,gpt5,GPT-5,sim66_146,High similarity,146,subjects/memory_link_sim66_146.json,memory-selection link file,
+memory_selection,Memory-selection subsets,gpt5,GPT-5,random_300,Random,300,subjects/memory_link_random_300.json,memory-selection link file,
+memory_selection,Memory-selection subsets,gpt5,GPT-5,multi_74,Multi-source coverage,74,subjects/memory_link_multi_74.json,memory-selection link file,
+memory_selection,Memory-selection subsets,gpt5,GPT-5,multirnd_300,Multi-source random,300,subjects/memory_link_multirnd_300.json,memory-selection link file,
+pass_fail_split,Pass/fail subsets,gpt5,GPT-5,passed,Baseline-pass,301,subjects/memory_link_passed_301.json,split-defining baseline result,play/pro_baseline
+pass_fail_split,Pass/fail subsets,gpt5,GPT-5,failed,Baseline-fail,430,subjects/memory_link_failed_430.json,split-defining baseline result,play/pro_baseline
+memory_selection,Memory-selection subsets,gemini,Gemini-3-Pro,exact_195,Exact match,195,subjects/memory_link_exact_195.json,memory-selection link file,
+memory_selection,Memory-selection subsets,gemini,Gemini-3-Pro,sim66_146,High similarity,146,subjects/memory_link_sim66_146.json,memory-selection link file,
+memory_selection,Memory-selection subsets,gemini,Gemini-3-Pro,random_300,Random,300,subjects/memory_link_random_300.json,memory-selection link file,
+memory_selection,Memory-selection subsets,gemini,Gemini-3-Pro,multi_74,Multi-source coverage,74,subjects/memory_link_multi_74.json,memory-selection link file,
+memory_selection,Memory-selection subsets,gemini,Gemini-3-Pro,multirnd_300,Multi-source random,300,subjects/memory_link_multirnd_300.json,memory-selection link file,
+pass_fail_split,Pass/fail subsets,gemini,Gemini-3-Pro,passed,Baseline-pass,305,subjects/memory_link_gemini_passed_305.json,split-defining baseline result,gemini/pro_baseline
+pass_fail_split,Pass/fail subsets,gemini,Gemini-3-Pro,failed,Baseline-fail,426,subjects/memory_link_gemini_failed_426.json,split-defining baseline result,gemini/pro_baseline
+memory_selection,Memory-selection subsets,glm47,GLM-4.7,exact_195,Exact match,195,subjects/memory_link_exact_195.json,memory-selection link file,
+memory_selection,Memory-selection subsets,glm47,GLM-4.7,sim66_146,High similarity,146,subjects/memory_link_sim66_146.json,memory-selection link file,
+memory_selection,Memory-selection subsets,glm47,GLM-4.7,random_300,Random,300,subjects/memory_link_random_300.json,memory-selection link file,
+memory_selection,Memory-selection subsets,glm47,GLM-4.7,multi_74,Multi-source coverage,74,subjects/memory_link_multi_74.json,memory-selection link file,
+memory_selection,Memory-selection subsets,glm47,GLM-4.7,multirnd_300,Multi-source random,300,subjects/memory_link_multirnd_300.json,memory-selection link file,
+pass_fail_split,Pass/fail subsets,glm47,GLM-4.7,passed,Baseline-pass,282,subjects/memory_link_glm47_passed_282.json,split-defining baseline result,glm47/pro_baseline
+pass_fail_split,Pass/fail subsets,glm47,GLM-4.7,failed,Baseline-fail,449,subjects/memory_link_glm47_failed_449.json,split-defining baseline result,glm47/pro_baseline

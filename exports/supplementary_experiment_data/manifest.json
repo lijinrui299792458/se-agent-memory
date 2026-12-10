@@ -1,0 +1,45 @@
+{
+  "models": [
+    {
+      "key": "gpt5",
+      "label": "GPT-5"
+    },
+    {
+      "key": "gemini",
+      "label": "Gemini-3-Pro"
+    },
+    {
+      "key": "glm47",
+      "label": "GLM-4.7"
+    }
+  ],
+  "deepseek_exported": false,
+  "excluded_experiments": [
+    "DeepSeek",
+    "self_proqa/self_repoqa",
+    "glm47clean",
+    "memory extracted by a different model"
+  ],
+  "primary_resolution_rate_denominator": "outcome_observed_n",
+  "gemini_in_traj": {
+    "run": "gemini/pro_baseline_inline_gen",
+    "lookup": "source task ids; multi-source memory counts are summed",
+    "available_metrics": [
+      "memory"
+    ],
+    "unavailable_metrics": [
+      "outcome",
+      "resolution_rate",
+      "rounds"
+    ]
+  },
+  "glm_pass_fail": {
+    "version": "glm47",
+    "passed_subject": "subjects/memory_link_glm47_passed_282.json",
+    "failed_subject": "subjects/memory_link_glm47_failed_449.json",
+    "defining_run": "glm47/pro_baseline",
+    "cross_task_run": "glm47cross/pro_baseline_mem"
+  },
+  "configured_dataset_count": 21,
+  "warnings": []
+}

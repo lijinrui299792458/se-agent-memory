@@ -1,0 +1,41 @@
+#### glm47:
+
+#glm47clean/pro_baseline|{"type": "swebenchpro", "subjects": "all", "workers": 25, "clean": true}|{"mem_src": null, "fix_model": "glm-4.7"}
+#glm47clean/pro_repoqa|{"type": "swebenchpro", "subjects": "repo-qa", "use_filelist": true, "workers": 25, "clean": true}|{"mem_src": null, "fix_model": "glm-4.7"}
+#glm47clean/pro_baseline_again|{"type": "swebenchpro", "subjects": "all", "workers": 25, "clean": true}|{"mem_src": null, "fix_model": "glm-4.7"}
+
+#glm47clean/pro_exact_195|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195", "workers": 25, "clean": true}|{"mem_src": "glm47clean_bugfix", "mem_type": "static", "fix_model": "glm-4.7"}
+#glm47clean/pro_sim66_146|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146", "workers": 25, "clean": true}|{"mem_src": "glm47clean_bugfix", "mem_type": "static", "fix_model": "glm-4.7"}
+#glm47clean/pro_random_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300", "workers": 25, "clean": true}|{"mem_src": "glm47clean_bugfix", "mem_type": "static", "fix_model": "glm-4.7"}
+#glm47clean/pro_multi_74|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multi_74", "workers": 25, "clean": true}|{"mem_src": "glm47clean_multi", "mem_type": "static", "fix_model": "glm-4.7"}
+#glm47clean/pro_multirnd_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multirnd_300", "workers": 25, "clean": true}|{"mem_src": "glm47clean_multi", "mem_type": "static", "fix_model": "glm-4.7"}
+#glm47clean/pro_baseline_mem|{"type": "swebenchpro", "subjects": "all", "workers": 25, "clean": true}|{"mem_src": "glm47clean_bugfix", "mem_type": "static", "fix_model": "glm-4.7"}
+
+glm47cross/pro_exact_195|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195", "workers": 25, "clean": true}|{"mem_src": "glm47_bugfix", "mem_type": "static", "fix_model": "glm-4.7"}
+glm47cross/pro_sim66_146|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146", "workers": 25, "clean": true}|{"mem_src": "glm47_bugfix", "mem_type": "static", "fix_model": "glm-4.7"}
+
+glm47clean/pro_self_repoqa|{"type": "swebenchpro", "subjects": "all", "workers": 25, "clean": true}|{"mem_src": "glm47clean_self_repoqa", "mem_type": "static", "fix_model": "glm-4.7"}
+
+#glm47cross/pro_random_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300", "workers": 25, "clean": true}|{"mem_src": "glm47_bugfix", "mem_type": "static", "fix_model": "glm-4.7"}
+#glm47cross/pro_multi_74|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multi_74", "workers": 25, "clean": true}|{"mem_src": "glm47_multi", "mem_type": "static", "fix_model": "glm-4.7"}
+#glm47cross/pro_multirnd_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multirnd_300", "workers": 25, "clean": true}|{"mem_src": "glm47_multi", "mem_type": "static", "fix_model": "glm-4.7"}
+#glm47cross/pro_baseline_mem|{"type": "swebenchpro", "subjects": "all", "workers": 25, "clean": true}|{"mem_src": "glm47_bugfix", "mem_type": "static", "fix_model": "glm-4.7"}
+#glm47cross/pro_self_repoqa|{"type": "swebenchpro", "subjects": "all", "workers": 25, "clean": true}|{"mem_src": "glm47_self_repoqa", "mem_type": "static", "fix_model": "glm-4.7"}
+
+#glm47clean/pro_baseline_inline_gen|{"type": "swebenchpro", "subjects": "all", "workers": 30, "clean": true}|{"mem_src": null, "mem_type": "tool", "fix_model": "glm-4.7"}
+#glm47clean/pro_self_repoqa_inline_gen|{"type": "swebenchpro", "subjects": "repo-qa", "use_filelist": true, "workers": 30, "clean": true}|{"mem_src": null, "mem_type": "tool", "fix_model": "glm-4.7"}
+
+#glm47clean/pro_exact_195_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195", "workers": 30, "clean": true}|{"mem_src": "glm47clean/pro_baseline_inline_gen", "mem_type": "tool", "fix_model": "glm-4.7"}
+#glm47clean/pro_sim66_146_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146", "workers": 30, "clean": true}|{"mem_src": "glm47clean/pro_baseline_inline_gen", "mem_type": "tool", "fix_model": "glm-4.7"}
+#glm47clean/pro_random_300_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300", "workers": 30, "clean": true}|{"mem_src": "glm47clean/pro_baseline_inline_gen", "mem_type": "tool", "fix_model": "glm-4.7"}
+#glm47clean/pro_baseline_inline_use|{"type": "swebenchpro", "subjects": "all", "workers": 30, "clean": true}|{"mem_src": "glm47clean/pro_baseline_inline_gen", "mem_type": "tool", "fix_model": "glm-4.7"}
+#glm47clean/pro_self_repoqa_inline_use|{"type": "swebenchpro", "subjects": "all", "workers": 30, "clean": true}|{"mem_src": "glm47clean/pro_self_repoqa_inline_gen", "mem_type": "tool", "fix_model": "glm-4.7"}
+#glm47clean/pro_multi_74_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multi_74_inline", "workers": 30, "clean": true}|{"mem_src": "glm47clean_multi", "mem_type": "tool", "fix_model": "glm-4.7"}
+#glm47clean/pro_multirnd_300_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multirnd_300_inline", "workers": 30, "clean": true}|{"mem_src": "glm47clean_multi", "mem_type": "tool", "fix_model": "glm-4.7"}
+
+#glm47clean/pro_exact_195_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195", "workers": 30, "clean": true}|{"mem_src": "glm47clean/pro_baseline", "mem_type": "traj", "fix_model": "glm-4.7"}
+#glm47clean/pro_sim66_146_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146", "workers": 30, "clean": true}|{"mem_src": "glm47clean/pro_baseline", "mem_type": "traj", "fix_model": "glm-4.7"}
+#glm47clean/pro_random_300_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300", "workers": 30, "clean": true}|{"mem_src": "glm47clean/pro_baseline", "mem_type": "traj", "fix_model": "glm-4.7"}
+#glm47clean/pro_self_repoqa_std|{"type": "swebenchpro", "subjects": "all", "workers": 30, "clean": true}|{"mem_src": "glm47clean/pro_repoqa", "mem_type": "traj", "fix_model": "glm-4.7"}
+#glm47clean/pro_passed_282_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "glm47_passed_282", "workers": 30, "clean": true}|{"mem_src": "glm47clean/pro_baseline", "mem_type": "traj", "fix_model": "glm-4.7"}
+#glm47clean/pro_failed_449_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "glm47_failed_449", "workers": 30, "clean": true}|{"mem_src": "glm47clean/pro_baseline", "mem_type": "traj", "fix_model": "glm-4.7"}

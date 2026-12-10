@@ -1,0 +1,38 @@
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{@{}llrrrrrr@{}}
+\caption{Memory-selection experiment results for GPT-5.}\label{tab:supp-memory-selection-gpt5}\\
+\toprule
+Subset & Method & Passed/Total & Resol. (\%) & Rounds & Pass rounds & Mem $\geq 1$ & Mean mem. \\
+\midrule
+\endfirsthead
+\toprule
+Subset & Method & Passed/Total & Resol. (\%) & Rounds & Pass rounds & Mem $\geq 1$ & Mean mem. \\
+\midrule
+\endhead
+\midrule
+\multicolumn{8}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Full-Coverage & Baseline & 90/195 & 46.2 & 46.59 & 40.67 & 0 (0.0\%) & 0.00 \\
+Full-Coverage & Post-hoc & 93/195 & 47.7 & 37.42 & 36.14 & 195 (100.0\%) & 5.98 \\
+Full-Coverage & In-Traj & 113/195 & 57.9 & 39.12 & 37.58 & 188 (96.4\%) & 3.76 \\
+Full-Coverage & Raw-Traj & 100/195 & 51.3 & 31.44 & 27.66 & 195 (100.0\%) & 109.66 \\
+High-Coverage & Baseline & 48/146 & 32.9 & 56.47 & 52.58 & 0 (0.0\%) & 0.00 \\
+High-Coverage & Post-hoc & 62/146 & 42.5 & 46.36 & 40.21 & 146 (100.0\%) & 6.26 \\
+High-Coverage & In-Traj & 72/146 & 49.3 & 52.42 & 48.14 & 143 (97.9\%) & 3.88 \\
+High-Coverage & Raw-Traj & 56/146 & 38.4 & 46.45 & 32.64 & 146 (100.0\%) & 122.04 \\
+Multi-Coverage & Baseline & 36/74 & 48.6 & 48.08 & 42.33 & 0 (0.0\%) & 0.00 \\
+Multi-Coverage & Post-hoc & 36/74 & 48.6 & 39.39 & 32.44 & 74 (100.0\%) & 29.96 \\
+Multi-Coverage & In-Traj & 38/74 & 51.4 & 41.82 & 35.87 & 74 (100.0\%) & 12.03 \\
+Random & Baseline & 125/300 & 41.7 & 51.45 & 41.68 & 0 (0.0\%) & 0.00 \\
+Random & Post-hoc & 140/300 & 46.7 & 47.66 & 39.68 & 298 (99.3\%) & 5.87 \\
+Random & In-Traj & 132/300 & 44.0 & 51.02 & 41.21 & 299 (99.7\%) & 3.77 \\
+Random & Raw-Traj & 119/300 & 39.7 & 42.06 & 33.56 & 298 (99.3\%) & 95.63 \\
+Multi-Random & Baseline & 110/300 & 36.7 & 55.33 & 45.05 & 0 (0.0\%) & 0.00 \\
+Multi-Random & Post-hoc & 119/300 & 39.7 & 50.31 & 42.99 & 300 (100.0\%) & 36.61 \\
+Multi-Random & In-Traj & 127/300 & 42.3 & 51.21 & 41.73 & 300 (100.0\%) & 14.33 \\
+\end{longtable}
+\endgroup

@@ -1,0 +1,33 @@
+\begingroup
+\fontsize{9pt}{10.5pt}\selectfont
+\setlength{\tabcolsep}{2.2pt}
+\begin{longtable}{@{}llllrrrr@{}}
+\caption{Same-task pass/fail-classified results for Gemini-3-Pro.}\label{tab:supp-same-task-gemini}\\
+\toprule
+Setting & Class & Classification basis & Configuration & Pass/Total & Rate (\%) & Rounds & Pass rounds \\
+\midrule
+\endfirsthead
+\toprule
+Setting & Class & Classification basis & Configuration & Pass/Total & Rate (\%) & Rounds & Pass rounds \\
+\midrule
+\endhead
+\midrule
+\multicolumn{8}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Same-Task & Pass & Standard & Baseline & 273/305 & 89.5 & 38.35 & 37.74 \\
+Same-Task & Pass & Standard & Post-hoc & 279/305 & 91.5 & 34.86 & 34.13 \\
+Same-Task & Pass & Standard & Raw-Traj & 302/305 & 99.0 & 28.02 & 28.07 \\
+\addlinespace[1.5pt]
+Same-Task & Pass & Recording & Baseline & 280/319 & 87.8 & 38.53 & 37.83 \\
+Same-Task & Pass & Recording & In-Traj & --/319 & -- & -- & -- \\
+\addlinespace[1.5pt]
+Same-Task & Fail & Standard & Baseline & 37/426 & 8.7 & 45.38 & 42.38 \\
+Same-Task & Fail & Standard & Post-hoc & 31/426 & 7.3 & 42.15 & 39.97 \\
+Same-Task & Fail & Standard & Raw-Traj & 6/426 & 1.4 & 32.72 & 31.33 \\
+\addlinespace[1.5pt]
+Same-Task & Fail & Recording & Baseline & 30/412 & 7.3 & 45.48 & 42.70 \\
+Same-Task & Fail & Recording & In-Traj & --/412 & -- & -- & -- \\
+\end{longtable}
+\endgroup

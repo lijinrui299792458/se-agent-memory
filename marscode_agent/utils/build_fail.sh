@@ -1,0 +1,7 @@
+# nohup python3 build_docker_image.py swe-bench-django_django-testbed 3.0 docker/django__django/3.0/Dockerfile_new /opt/django__django > docker/django__django/3.0/build_log_new.txt &
+# nohup python3 build_docker_image.py swe-bench-django_django-testbed 3.1 docker/django__django/3.1/Dockerfile_new /opt/django__django > docker/django__django/3.1/build_log_new.txt &
+# nohup python3 build_docker_image.py swe-bench-django_django-testbed 3.2 docker/django__django/3.2/Dockerfile_new /opt/django__django > docker/django__django/3.2/build_log_new.txt &
+# nohup python3 build_docker_image.py swe-bench-scikit-learn_scikit-learn-testbed 0.20 docker/scikit-learn__scikit-learn/0.20/Dockerfile_new /opt/scikit-learn__scikit-learn > docker/scikit-learn__scikit-learn/0.20/build_log_new.txt &
+# nohup python3 build_docker_image.py swe-bench-scikit-learn_scikit-learn-testbed 0.21 docker/scikit-learn__scikit-learn/0.21/Dockerfile_new /opt/scikit-learn__scikit-learn > docker/scikit-learn__scikit-learn/0.21/build_log_new.txt &
+# nohup python3 build_docker_image.py swe-bench-scikit-learn_scikit-learn-testbed 0.22 docker/scikit-learn__scikit-learn/0.22/Dockerfile_new /opt/scikit-learn__scikit-learn > docker/scikit-learn__scikit-learn/0.22/build_log_new.txt &
+# nohup python3 build_docker_image.py swe-bench-sympy_sympy-testbed 1.0 docker/sympy__sympy/1.0/Dockerfile_new /home/swe-bench/sympy__sympy > docker/sympy__sympy/1.0/build_log_new.txt &

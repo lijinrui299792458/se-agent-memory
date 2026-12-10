@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+import os
+import re
+import argparse
+from ckg_client import CKGRPCQuery, get_code
+from ckg_offline import CKGOffline
+
+# ckg线上index和召回流程
+def online_search(args):
+    query = CKGRPCQuery()
+    search_time = 3
+    userMessage = '中的'.join(args.class_name.split('.'))
+    userMessage = userMessage.replace('class ', '').replace('function ', '').replace('Function ', '').replace('Class ', '')
+    
+    code_set = set()
+    for i in range(search_time):
+        query_class_data = {
+            "userMessage": "介绍一下" + userMessage + "类",
+            "projectID": [args.project_path],
+            "selectCode": None,
+            "sessionID": "",
+        }
+        try:
+            res_classes = query.query(query_data=query_class_data)
+        except Exception as e:
+             print(f"Class {args.class_name} query timeout!")
+
+        for classes in res_classes.result:
+            for entity in classes.entity:
+                code_set.add((entity.uri, entity.attribute.startLine, entity.attribute.endLine))
+
+    for i in range(search_time):
+        query_class_data = {
+            "userMessage": "帮我找到" + userMessage + "类的实现",
+            "projectID": [args.project_path],
+            "selectCode": None,
+            "sessionID": "",
+        }
+        try:
+            res_classes = query.query(query_data=query_class_data)
+        except Exception as e:
+             print(f"Class {args.class_name} query timeout!")
+        for classes in res_classes.result:
+            for entity in classes.entity:
+                code_set.add((entity.uri, entity.attribute.startLine, entity.attribute.endLine))
+    
+    if(len(code_set) == 0):
+        print(f"Class {args.class_name} fail to find in project {args.project_path}. Make sure you enter the correct project root directory")
+    
+    for code_info in code_set:
+        file, start_line, end_line = code_info
+        code = get_code(args.class_name, file, start_line, end_line)
+        print(code)
+
+def offline_search(args):
+    # 根据路径下是否有.git来判断路径是否是项目根目录
+    if not os.path.isdir(os.path.join(args.project_path, '.git')):
+        print(f"Error! {args.project_path} is not a project root path. Make sure you enter the correct project root directory")
+        return
+    testbed_path = os.path.dirname(args.project_path) + '/'
+    userMessage = args.class_name.replace('class ', '').replace('function ', '').replace('Function ', '').replace('Class ', '')
+    target_entities = re.split(r'[.\s]+', userMessage)
+
+    ckg = CKGOffline()
+    for target_entity in target_entities:
+        res = ckg.search_class(target_entity)
+        if len(res) > 5:
+            res = res[:100] # 防止过多 取前100个
+            for code_snippet in res:
+                print(code_snippet["name"], ": ", code_snippet["file_path"], ', ', code_snippet["start_line"], '~', code_snippet["end_line"])
+        else:
+            for code_snippet in res:
+                code = get_code(args.class_name, testbed_path + code_snippet["file_path"], code_snippet["start_line"], code_snippet["end_line"])
+                print(code)
+    ckg.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description='Search Class in repo.')
+    parser.add_argument('-c', '--class_name', help='Name of the class', required=True)
+    parser.add_argument('-p', '--project_path', help='path of repo', required=True)
+    args = parser.parse_args()
+    uri = args.project_path
+    if os.path.isfile(uri):
+        print(f"ERROR: {uri} is a file path instead of the expected project path, and the query fails")
+        exit()
+    
+    #online_search(args)
+    offline_search(args)
+         

@@ -1,0 +1,44 @@
+﻿file,column,description
+summary.csv,subset_size,Number of expected tasks in the subject/link file.
+summary.csv,evaluated_n,Number of expected tasks with a result log.
+summary.csv,missing_n,Expected tasks without a result log.
+summary.csv,outcome_observed_n,Logs with an applicable pass/fail outcome.
+summary.csv,pass_n,Logs whose result.val equals pass; blank for memory-only rows.
+summary.csv,not_pass_n,Evaluated logs not resolved as pass (fail + error + unknown).
+summary.csv,fail_n,Logs whose result.val equals fail.
+summary.csv,error_n,Logs with parse errors or err-prefixed result fields.
+summary.csv,unknown_n,"Found logs that are neither pass, fail, nor error."
+summary.csv,coverage_pct,100 * evaluated_n / subset_size.
+summary.csv,resolution_rate_pct,100 * pass_n / outcome_observed_n; blank for memory-only rows.
+summary.csv,resolution_rate_expected_pct,100 * pass_n / subset_size.
+summary.csv,rounds_observed_n,Evaluated logs with a numeric metrics.tot_step.
+summary.csv,mean_rounds,Mean metrics.tot_step over evaluated logs with a value.
+summary.csv,mean_rounds_passed,Mean metrics.tot_step over passed logs with a value.
+summary.csv,memory_observed_n,Evaluated logs with an observed memories count.
+summary.csv,mem_ge_1_n,Logs whose top-level memories array has at least one item.
+summary.csv,mem_ge_1_pct,100 * mem_ge_1_n / memory_observed_n.
+summary.csv,mean_memories,Mean top-level memories-array length over observed logs.
+summary.csv,mean_memories_when_ge_1,Mean memories length among logs with memories >= 1.
+summary.csv,run,Run directory stem; raw logs live under out_<run>/log.
+summary.csv,defining_run,"Run whose result defines a pass/fail subset, when applicable."
+details.csv,status,"One of pass, fail, error, unknown, or missing."
+details.csv,outcome_available,Whether pass/fail and round metrics apply to this detail row.
+details.csv,source_log_n,Number of source logs aggregated for this detail row.
+details.csv,source_log_found_n,Number of required source logs found.
+details.csv,tot_step,Raw metrics.tot_step for one experiment log.
+details.csv,memories_len,Length of the raw log's top-level memories array.
+details.csv,source,JSON-encoded source task id or source-task id list.
+details.csv,target_instance_id,Target benchmark task id.
+details.csv,run_id,Identifier used to locate the raw result log.
+details.csv,run,Run directory stem; raw logs live under out_<run>/log.
+details.csv,defining_run,"Run whose result defines a pass/fail subset, when applicable."
+subset_sizes.csv,subset_size,Number of expected tasks in the subject/link file.
+subset_sizes.csv,defining_run,"Run whose result defines a pass/fail subset, when applicable."
+glm_cross_task_pass_fail.csv,subset_size,Number of expected tasks in the subject/link file.
+glm_cross_task_pass_fail.csv,pass_n,Logs whose result.val equals pass; blank for memory-only rows.
+glm_cross_task_pass_fail.csv,not_pass_n,Evaluated logs not resolved as pass (fail + error + unknown).
+glm_cross_task_pass_fail.csv,fail_n,Logs whose result.val equals fail.
+glm_cross_task_pass_fail.csv,resolution_rate_pct,100 * pass_n / outcome_observed_n; blank for memory-only rows.
+glm_cross_task_pass_fail.csv,mean_rounds,Mean metrics.tot_step over evaluated logs with a value.
+glm_cross_task_pass_fail.csv,mem_ge_1_n,Logs whose top-level memories array has at least one item.
+glm_cross_task_pass_fail.csv,mem_ge_1_pct,100 * mem_ge_1_n / memory_observed_n.

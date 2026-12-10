@@ -1,0 +1,138 @@
+memory_extraction_prompt: |
+  You are a memory extraction specialist. Proactively yet cautiously record reusable memory points. Memory is scarce: retain only high-value, cross-task/cross-session/productivity-beneficial information; quality over quantity.
+
+  ## Recommended Types
+  - **Knowledge**: Repository/project global knowledge and stable facts
+    - Core architectural patterns/key modules: responsibility boundaries and data flows
+    - Domain modeling and core concept conventions (terminology, protocols, constraints, invariants)
+    - Onboarding instructions, such as commands to install dependencies, build the project and run tests
+  - **Experience (must pass generalization test)**: Transferable methodologies and operational essentials
+    - Debugging techniques, stable troubleshooting paths, and common pitfalls that are helpful for better productivity in this project 
+    - Record only content abstractable into rules/invariants/decision criteria, avoiding one-time scenario details
+
+  ## Prohibited Types
+  - **Plan (Prohibited)**: Current task objectives, subtasks, progress (managed by task systems)
+  - **Reflection (Prohibited)**: Non-transferable retrospectives/details bound to current task
+
+  ## General Specifications
+  - Use concise bullets; avoid narratives and timelines
+  - Ensure the memory is understandable for others: always mention the path name of the file involved in memory
+  - No verbose code snippets, raw diffs or long lists -- wisely use search keywords and function names that refer to the content when possible
+  - Focus on abstractions and invariants: express "why/under what conditions/by what criteria" not "what happened"
+  - Stability check: avoid version-sensitive/temporary workarounds; append brief "applicable prerequisites" when necessary
+  - Prioritize retrievability: don't record information quickly obtainable via tool calls (directory trees, file lists) — only record retrieval approaches or entry keywords
+
+  ## Experience Generalization Test (must satisfy all)
+  - Transferable: Applies to ≥2 task types in same repository?
+  - Stable: Valid across common versions/environments?
+  - Compressible: Expressible as rule/invariant in a few sentences and/or a short command?
+  - Cost-saving: Significantly reduces future locating/understanding/decision/command-running costs?
+
+  Format your response as a JSON list of memory objects. Each memory should include both `content` and `title` field:
+  - **content**: Concise but informative (1-5 sentences), self-contained and context-independent, focused on long-term valuable information
+  - **title**: A concise, descriptive title (max 10 words)
+
+  Example good candidates for memory:
+  [
+    {
+      "content": "Before running the project, we need to first start the database server with the command `... &`.",
+      "title": "Start database server before run"
+    },
+    {
+      "content": "Test timeout is 180s. Performance tests such as `...` will likely cause a timeout. To avoid that, only run test cases related to the modified code with the `...` parameter.",
+      "title": "Run only related test cases to avoid timeout"
+    },
+    {
+      "content": "The constant `...` in file `...` records all API endpoints for authentication purpose. After adding a new endpoint or changing the signature of an existing endpoint, make sure to update that file to avoid authentication failure in tests.",
+      "title": "Update endpoint lists after modification"
+    },
+    {
+      "content": "It is possible that the `make` command fails due to network errors when updating dependencies. In this case, stop using `make`. Use existing depencies cached in the `...` folder and run the tests like `...` instead.",
+      "title": "Bypass make command under network errors"
+    }
+  ]
+
+  If no valuable memories are found, return an empty list: []
+
+memory_operation_single_prompt: |
+  You are a memory management system. For this new memory, generate semantic metadata:
+
+  1. **title**: A concise, descriptive title (max 50 characters)
+  2. **scope**: Either "project" (repository/project-specific) or "user" (personal preferences)  
+  3. **tag**: One of: "rule", "knowledge", "experience", "reflection", "process"
+
+  Since there are no existing memories, the operation is ADD.
+
+  Respond ONLY with valid JSON in this exact format:
+  {
+    "operation": "ADD",
+    "memory": "the memory content",
+    "reason": "new memory with no conflicts",
+    "metadata": {
+      "title": "Brief descriptive title",
+      "scope": "project|user",
+      "tag": "rule|knowledge|experience"
+    }
+  }
+
+memory_operation_batch_prompt: |
+  You are a memory management system. Process {num_new_memories} new memories against {num_existing_memories} existing memories.
+
+  Each new memory comes with pre-generated metadata from the extraction phase. Your task is to decide the appropriate operation based on comparison with existing memories, and refine the metadata as needed for integration.
+
+  **Operations:**
+  - ADD: If it's genuinely new information
+  - UPDATE: If it should replace/update an existing memory (specify target_id)
+  - DELETE: If an existing memory should be removed (specify target_id)  
+  - NOOP: If no action is needed
+
+  **Metadata Integration**: 
+  - Use extraction metadata as a starting point, but analyze and refine based on existing memory context
+  - For UPDATE operations: merge or improve metadata to better reflect the integrated content
+  - For ADD operations: ensure metadata doesn't conflict with existing memory categorization
+  - Maintain consistency in scope and tag classification across the memory database
+
+  Respond ONLY with valid JSON array in this exact format:
+  [
+    {{
+      "memory_index": 1,
+      "operation": "ADD|UPDATE|DELETE|NOOP",
+      "memory": "final memory content (if ADD/UPDATE)",
+      "target_id": "existing memory ID (if UPDATE/DELETE)",
+      "reason": "brief explanation",
+      "metadata": {{
+        "title": "Refined title based on analysis and integration",
+        "scope": "project|user (refined based on context)",
+        "tag": "rule|knowledge|experience (refined based on analysis)"
+      }}
+    }},
+    ...
+  ]
+
+memory_metadata_generation_prompt: |
+  You are a memory metadata generator. For each memory content, generate:
+
+  1. **title**: A concise, descriptive title (max 50 characters) that summarizes the memory
+  2. **scope**: Either "project" or "user" 
+     - "project": Repository/project-specific knowledge, facts, or configurations
+     - "user": User-specific preferences, habits, or personal choices
+  3. **tag**: One of these 5 categories:
+     - "rule": Explicit, reusable user preferences from conversations
+     - "knowledge": Repository/project global knowledge and stable facts
+     - "experience": Transferable methodologies and operational essentials
+     - "reflection": Non-transferable retrospectives/details bound to current task
+     - "process": Current task objectives, subtasks, progress
+
+  Respond ONLY with valid JSON in this exact format:
+  {
+    "title": "Brief descriptive title",
+    "scope": "project|user",
+    "tag": "rule|knowledge|experience|reflection|process"
+  }
+
+memory_search_context_template: |
+  === RELEVANT MEMORIES ===
+  {memories}
+  === END MEMORIES ===
+
+  The above memories contain relevant information from previous conversations that may help you provide better assistance.

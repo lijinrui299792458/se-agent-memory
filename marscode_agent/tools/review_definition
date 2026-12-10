@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+import os
+import sys
+import argparse
+from pathlib import Path
+from jump import PythonJump
+
+# 设置环境变量 PATH 和模块搜索路径
+self_path = Path(__file__).resolve().parent
+os.environ["PATH"] += f":{self_path}"
+targetLanguage = 'python'
+jumper = PythonJump()
+
+def get_last_part(identifier):
+    parts = identifier.split('.')
+    return parts[-1]
+
+def review_online(file_path, project_path, identifier_name, line, column=0):
+    if not os.path.exists(file_path):
+        print(f"The file {file_path} does not exist, please enter the complete file path correctly.")
+        return
+
+    response_message = ""
+    last_identifier = get_last_part(identifier_name)
+
+    column_list = None
+
+    call_info = []
+
+    for offset in range(-2, 3):
+        current_line = line + offset
+        column_list = jumper.find_col_num(file_path, last_identifier, line + offset)
+        if column_list:
+            for col in column_list:
+                call_info.append({
+                    "position": {"line": current_line - 1, "character": col},
+                    "name": identifier_name
+                })
+
+    if not call_info:
+        print(f"The identifier \"{identifier_name}\" was not found around line {line} (+/- 2 lines) of the file {file_path}. Use the find_identifier tool to make sure the location is correct.")
+
+    definitions = jumper.get_definitions_by_lsp(project_path, file_path, call_info)
+    infos = []
+    for definition in definitions:
+        if definition is None:
+            infos.append({"reference_index": None})
+            continue
+
+        def_file = jumper.file_uri_to_path(definition['uri'])
+
+        index = next((i for i, info in enumerate(infos) if info.get("defineInfo") == {
+                      "file": def_file, "position": definition['range'], "name": definition['name']}),
+                     -1)
+
+        if index == -1:
+            info = {
+                "defineInfo": {
+                    "file": def_file,
+                    "position": definition['range'],
+                    "name": definition['name'],
+                },
+                "callInfo": {
+                    "file": file_path,
+                    "position": call_info[0]["position"],
+                    "name": call_info[0]['name'],
+                },
+            }
+            infos.append(info)
+        else:
+            infos.append({"reference_index": index})
+
+    for i, info in enumerate(infos):
+        if "reference_index" in info:
+            if info["reference_index"] is None:
+                def_msg = f"The definition of {jumper.get_ordinal_suffix(i + 1)} occurrence of identifier \"{identifier_name}\" in line {line} fails to be reviewed. Try to review another identifier or use find_identifier to find the identifier location.\n"
+                response_message += def_msg
+        else:
+            def_msg = jumper.get_function_define(info)
+            response_message = def_msg
+
+    response_message = response_message.replace("\t", "    ")
+    print(response_message)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Review definition of an identifier")
+    parser.add_argument("-f", "--file_path", required=True, help="File path")
+    parser.add_argument("-p", "--project_path", required=True, help="Project path")
+    parser.add_argument("-l", "--line", required=True, type=int, help="Line number")
+    parser.add_argument("-i", "--identifier", required=True, help="Identifier")
+
+    args = parser.parse_args()
+    args.file_path = args.project_path + '/' + args.file_path.replace(args.project_path, '')
+    review_online(args.file_path, args.project_path, args.identifier, args.line)
+    

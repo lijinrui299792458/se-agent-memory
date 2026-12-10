@@ -1,0 +1,26 @@
+#### ds32:
+
+#ds32/pro_multi_74|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multi_74", "workers": 12}|{"mem_src": "ds32_multi", "mem_type": "static", "fix_model": "Ark-deepseek-v3.2"}
+#ds32/pro_multirnd_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multirnd_300", "workers": 12}|{"mem_src": "ds32_multi", "mem_type": "static", "fix_model": "Ark-deepseek-v3.2"}
+#ds32/pro_random_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300", "workers": 12}|{"mem_src": "ds32_bugfix", "mem_type": "static", "fix_model": "Ark-deepseek-v3.2"}
+#ds32/pro_passed_272_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "ds32_passed_272", "workers": 12}|{"mem_src": "ds32_bugfix", "mem_type": "static", "fix_model": "Ark-deepseek-v3.2"}
+#ds32/pro_failed_459_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "ds32_failed_459", "workers": 12}|{"mem_src": "ds32_bugfix", "mem_type": "static", "fix_model": "Ark-deepseek-v3.2"}
+#ds32/pro_self_repoqa|{"type": "swebenchpro", "subjects": "all", "workers": 15}|{"mem_src": "ds32_self_repoqa", "mem_type": "static", "fix_model": "Ark-deepseek-v3.2"}
+
+#ds32/pro_baseline_inline_gen|{"type": "swebenchpro", "subjects": "all", "workers": 15}|{"mem_src": null, "mem_type": "tool", "fix_model": "Ark-deepseek-v3.2"}
+#ds32/pro_self_repoqa_inline_gen|{"type": "swebenchpro", "subjects": "repo-qa", "use_filelist": true, "workers": 15}|{"mem_src": null, "mem_type": "tool", "fix_model": "Ark-deepseek-v3.2"}
+
+#ds32/pro_exact_195_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195"}|{"mem_src": "ds32/pro_baseline_inline_gen", "mem_type": "tool", "fix_model": "Ark-deepseek-v3.2"}
+#ds32/pro_sim66_146_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146"}|{"mem_src": "ds32/pro_baseline_inline_gen", "mem_type": "tool", "fix_model": "Ark-deepseek-v3.2"}
+#ds32/pro_random_300_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300"}|{"mem_src": "ds32/pro_baseline_inline_gen", "mem_type": "tool", "fix_model": "Ark-deepseek-v3.2"}
+#ds32/pro_multi_74_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multi_74_inline"}|{"mem_src": "ds32_multi", "mem_type": "tool", "fix_model": "Ark-deepseek-v3.2"}
+#ds32/pro_multirnd_300_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multirnd_300_inline"}|{"mem_src": "ds32_multi", "mem_type": "tool", "fix_model": "Ark-deepseek-v3.2"}
+#ds32/pro_baseline_inline_use|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": "ds32/pro_baseline_inline_gen", "mem_type": "tool", "fix_model": "Ark-deepseek-v3.2"}
+#ds32/pro_self_repoqa_inline_use|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": "ds32/pro_self_repoqa_inline_gen", "mem_type": "tool", "fix_model": "Ark-deepseek-v3.2"}
+
+ds32/pro_exact_195_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195"}|{"mem_src": "ds32/pro_baseline", "mem_type": "traj", "fix_model": "Ark-deepseek-v3.2"}
+ds32/pro_sim66_146_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146"}|{"mem_src": "ds32/pro_baseline", "mem_type": "traj", "fix_model": "Ark-deepseek-v3.2"}
+ds32/pro_random_300_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300"}|{"mem_src": "ds32/pro_baseline", "mem_type": "traj", "fix_model": "Ark-deepseek-v3.2"}
+ds32/pro_self_repoqa_std|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": "ds32/pro_repoqa", "mem_type": "traj", "fix_model": "Ark-deepseek-v3.2"}
+ds32/pro_passed_272_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "ds32_passed_272"}|{"mem_src": "ds32/pro_baseline", "mem_type": "traj", "fix_model": "Ark-deepseek-v3.2"}
+ds32/pro_failed_459_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "ds32_failed_459"}|{"mem_src": "ds32/pro_baseline", "mem_type": "traj", "fix_model": "Ark-deepseek-v3.2"}

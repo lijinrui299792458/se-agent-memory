@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+import os
+import sys
+import argparse
+from pathlib import Path
+from jump import PythonJump
+import re
+
+def search_string_in_file(file_path, search_string):
+    """搜索文件中所有出现的字符串，返回行号和匹配的行"""
+    matches = []
+    with open(file_path, 'r', encoding='utf-8', errors='ignore') as file:
+        for lineno, line in enumerate(file, start=1):
+            if search_string in line:
+                matches.append((lineno, line))
+    return matches
+
+def search_string_in_folder(folder_path, search_string):
+    """递归搜索文件夹中所有文件包含的字符串，返回文件路径和出现位置"""
+    results = []
+    for dirpath, _, filenames in os.walk(folder_path):
+        for filename in filenames:
+            file_path = os.path.join(dirpath, filename)
+            matches = search_string_in_file(file_path, search_string)
+            if matches:
+                results.append((file_path, matches))
+    return results
+
+def print_results(results):
+    """打印搜索结果"""
+    for file_path, matches in results:
+        if ("/test/" in file_path or "/tests/" in file_path or "/testing/" in file_path or "/test_" in file_path or "/tox.ini" in file_path  or ".pyc" in file_path or '.py' not in file_path):
+            continue
+
+        print(f"{file_path}:")
+        for lineno, line in matches:
+            print(f"【{lineno}】{line}")
+
+
+# 设置环境变量 PATH 和模块搜索路径
+self_path = Path(__file__).resolve().parent
+os.environ["PATH"] += f":{self_path}"
+targetLanguage = 'python'
+jumper = PythonJump()
+
+def get_last_part(identifier):
+    parts = identifier.split('.')
+    return parts[-1]
+
+def review_online(file_path, project_path, identifier_name, line, column=0):
+    if not os.path.exists(file_path):
+        print(f"The file {file_path} does not exist, please enter the complete file path correctly.")
+        return
+
+    response_message = ""
+    last_identifier = get_last_part(identifier_name)
+
+    column_list = None
+
+    call_info = []
+
+    for offset in range(-2, 3):
+        current_line = line + offset
+        column_list = jumper.find_col_num(file_path, last_identifier, line + offset)
+        if column_list:
+            for col in column_list:
+                call_info.append({
+                    "position": {"line": current_line - 1, "character": col},
+                    "name": identifier_name
+                })
+
+    if not call_info:
+        print(f"The identifier \"{identifier_name}\" was not found around line {line} (+/- 2 lines) of the file {file_path}. Use the find_identifier tool to make sure the location is correct.")
+
+    references = jumper.get_references_by_lsp(project_path, file_path, call_info)
+    infos = []
+    for reference in references:
+        if reference is None:
+            infos.append({"reference_index": None})
+            continue
+
+        ref_file = jumper.file_uri_to_path(reference['uri'])
+
+        index = next((i for i, info in enumerate(infos) if info.get("referenceInfo") == {
+                      "file": ref_file, "position": reference['range'], "name": reference['name']}),
+                     -1)
+
+        if index == -1:
+            info = {
+                "referenceInfo": {
+                    "file": ref_file,
+                    "position": reference['range'],
+                    "name": reference['name'],
+                },
+                "callInfo": {
+                    "file": file_path,
+                    "position": call_info[0]["position"],
+                    "name": call_info[0]['name'],
+                },
+            }
+            infos.append(info)
+        else:
+            infos.append({"reference_index": index})
+
+    for i, info in enumerate(infos):
+        if "reference_index" in info:
+            if info["reference_index"] is None:
+                ref_msg = f"The reference of {jumper.get_ordinal_suffix(i + 1)} occurrence of identifier \"{identifier_name}\" in line {line} fails to be reviewed. Try to review another identifier or use find_identifier to find the identifier location.\n"
+                response_message += ref_msg
+        else:
+            ref_msg = jumper.get_function_reference(info)
+            if len(ref_msg) > 0:
+                response_message += ref_msg + '\n'
+    
+    response_message = response_message.replace("\t", "    ")
+    print(response_message)
+
+    if len(infos) == 0:
+        print(f"Fail to find any reference of the identifier '{identifier_name}' in the project! So we try to use 'grep' to find the location where the identifier appears in the project as following: ")
+        result = search_string_in_folder(project_path, identifier_name)
+        print_results(result)
+    
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Review reference of an identifier")
+    parser.add_argument("-f", "--file_path", required=True, help="File path")
+    parser.add_argument("-p", "--project_path", required=True, help="Project path")
+    parser.add_argument("-l", "--line", required=True, type=int, help="Line number")
+    parser.add_argument("-i", "--identifier", required=True, help="Identifier")
+
+    args = parser.parse_args()
+    args.file_path = args.project_path + '/' + args.file_path.replace(args.project_path, '')
+    review_online(args.file_path, args.project_path, args.identifier, args.line)
+    

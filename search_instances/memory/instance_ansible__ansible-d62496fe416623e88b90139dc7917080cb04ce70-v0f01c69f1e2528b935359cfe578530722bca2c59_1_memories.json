@@ -1,0 +1,22 @@
+[
+  {
+    "title": "human_to_bytes file locations",
+    "content": "The `human_to_bytes` function is located in `/app/lib/ansible/module_utils/common/text/formatters.py`. Unit tests are at `/app/test/units/module_utils/common/text/formatters/test_human_to_bytes.py`. The filter plugin wrapper is at `/app/lib/ansible/plugins/filter/mathstuff.py`."
+  },
+  {
+    "title": "Strict ASCII validation pattern",
+    "content": "When implementing strict validation for numeric strings in Python, use ASCII-only character classes `[0-9]` instead of Unicode `\\d` to prevent accepting non-ASCII digits (e.g., Myanmar digits, ogham space marks). Always include `$` anchor at the end of regex to reject trailing text."
+  },
+  {
+    "title": "Unit validation with predefined mapping",
+    "content": "The `human_to_bytes` function uses a `VALID_UNITS` dictionary mapping format: `'unit_string': (range_key, isbits_match)`. Byte units (KB, MB) have `isbits=False`, bit units (Kb, Mb) have `isbits=True`. Units must be validated against this mapping to reject malformed inputs like 'prettybytes' or 'EBOOK'."
+  },
+  {
+    "title": "Run formatters test suite",
+    "content": "To run formatters tests: `cd /app && python -m pytest test/units/module_utils/common/text/formatters/`. There are 170 total tests across test_human_to_bytes.py, test_bytes_to_human.py, and test_lenient_lowercase.py."
+  },
+  {
+    "title": "isbits parameter unit validation rules",
+    "content": "The `isbits` parameter in `human_to_bytes` controls unit validation: when `isbits=False`, only byte units (KB, MB, B/b) are allowed; when `isbits=True`, bit units (Kb, Mb, single letters K/M/etc.) plus 'B'/'b' are accepted, but multi-letter byte units (KB, MB) are rejected."
+  }
+]

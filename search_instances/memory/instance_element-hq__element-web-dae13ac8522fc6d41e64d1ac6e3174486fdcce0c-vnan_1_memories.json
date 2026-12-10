@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Thread-aware unread detection logic",
+    "content": "Unread indicator logic in /app/src/Unread.ts: The doesRoomHaveUnreadMessages() function checks room.timeline and all thread timelines (via room.getThreads()) when feature_thread setting is enabled. The 'last message sent by me' rule must apply to ALL timelines, not just room timeline. When threads disabled, preserve original event-ID-based logic; when enabled, use timestamp-based comparison for thread compatibility."
+  },
+  {
+    "title": "Event exclusions for unread counting",
+    "content": "Event filtering for unread counts in /app/src/Unread.ts: eventTriggersUnreadCount() excludes events from current user, redacted events, events without renderers, and specific types: m.room.member, m.room.third_party_invite, m.call.answer, m.call.hangup, m.room.canonical_alias, m.room.server_acl, and m.beacon. These exclusions apply consistently across both room and thread timelines."
+  },
+  {
+    "title": "Thread unread test setup requirements",
+    "content": "Testing unread logic requires proper SettingsStore mock including watchSetting, unwatchSetting, monitorSetting, and getValue methods. Thread tests need MatrixClient mocks with supportsExperimentalThreads() returning true and decryptEventIfNeeded() mocked. Use getMockClientWithEventEmitter() from test-utils for client setup."
+  },
+  {
+    "title": "Read receipt timestamp extraction pattern",
+    "content": "Read receipt pattern: Use room.getReadReceiptForUserId(userId) to get receipt object, then extract timestamp via receipt.data.ts. Timestamp-based comparison is required for thread compatibility (consistent with ThreadNotificationState), unlike event-ID-based comparison used in non-thread code path."
+  },
+  {
+    "title": "Timeline unread checking helper pattern",
+    "content": "The hasUnreadInTimeline() helper function pattern: Checks if last event sender equals current user (return false if true). If no readReceiptTs, iterate for any relevant event. Otherwise iterate newest-to-oldest: skip events older than receipt timestamp, return true if relevant event found. Apply this to both room.timeline and each thread.timeline."
+  }
+]

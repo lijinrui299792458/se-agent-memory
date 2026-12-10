@@ -1,0 +1,37 @@
+﻿figure,model,model_label,method,method_label,variant,variant_label,run,expected_n,method_found_n,baseline_found_n,paired_n,delta_percentage_points,ci95_low,ci95_high,ci_method,excluded_from_figure
+rq4-1,gpt5,GPT-5,memory,Post-hoc,random_300,Random,play/pro_random_300,300,300,300,300,5.0,1.0,9.333333333333334,paired percentile bootstrap (10000 resamples),False
+rq4-1,gpt5,GPT-5,inline,In-Traj,random_300,Random,play/pro_random_300_inline_use,300,300,300,300,2.3333333333333335,-2.3333333333333335,6.666666666666667,paired percentile bootstrap (10000 resamples),False
+rq4-1,gpt5,GPT-5,std,Raw-Traj,random_300,Random,play/pro_random_300_std,300,300,300,300,-2.0,-6.666666666666667,2.666666666666667,paired percentile bootstrap (10000 resamples),False
+rq4-1,gpt5,GPT-5,memory,Post-hoc,sim66_146,High,play/pro_sim66_146,146,146,146,146,9.58904109589041,1.36986301369863,18.493150684931507,paired percentile bootstrap (10000 resamples),False
+rq4-1,gpt5,GPT-5,inline,In-Traj,sim66_146,High,play/pro_sim66_146_inline_use,146,146,146,146,16.43835616438356,8.904109589041095,23.972602739726025,paired percentile bootstrap (10000 resamples),False
+rq4-1,gpt5,GPT-5,std,Raw-Traj,sim66_146,High,play/pro_sim66_146_std,146,146,146,146,5.47945205479452,-2.054794520547945,13.013698630136986,paired percentile bootstrap (10000 resamples),False
+rq4-1,gpt5,GPT-5,memory,Post-hoc,exact_195,Full,play/pro_exact_195,195,195,195,195,1.5384615384615385,-4.102564102564102,7.179487179487179,paired percentile bootstrap (10000 resamples),False
+rq4-1,gpt5,GPT-5,inline,In-Traj,exact_195,Full,play/pro_exact_195_inline_use,195,195,195,195,11.794871794871794,5.641025641025641,17.94871794871795,paired percentile bootstrap (10000 resamples),False
+rq4-1,gpt5,GPT-5,std,Raw-Traj,exact_195,Full,play/pro_exact_195_std,195,195,195,195,5.128205128205128,-2.051282051282051,12.307692307692308,paired percentile bootstrap (10000 resamples),False
+rq4-1,gemini,Gemini 3 Pro,memory,Post-hoc,random_300,Random,gemini/pro_random_300,300,300,300,300,-3.6666666666666665,-7.333333333333333,0.0,paired percentile bootstrap (10000 resamples),False
+rq4-1,gemini,Gemini 3 Pro,inline,In-Traj,random_300,Random,gemini/pro_random_300_inline_use,300,0,300,0,,,,paired percentile bootstrap (10000 resamples),False
+rq4-1,gemini,Gemini 3 Pro,std,Raw-Traj,random_300,Random,gemini/pro_random_300_std,300,300,300,300,-3.0,-6.666666666666667,0.6666666666666667,paired percentile bootstrap (10000 resamples),False
+rq4-1,gemini,Gemini 3 Pro,memory,Post-hoc,sim66_146,High,gemini/pro_sim66_146,146,146,146,146,2.054794520547945,-2.73972602739726,6.8493150684931505,paired percentile bootstrap (10000 resamples),False
+rq4-1,gemini,Gemini 3 Pro,inline,In-Traj,sim66_146,High,gemini/pro_sim66_146_inline_use,146,0,146,0,,,,paired percentile bootstrap (10000 resamples),False
+rq4-1,gemini,Gemini 3 Pro,std,Raw-Traj,sim66_146,High,gemini/pro_sim66_146_std,146,146,146,146,4.10958904109589,0.0,8.904109589041095,paired percentile bootstrap (10000 resamples),False
+rq4-1,gemini,Gemini 3 Pro,memory,Post-hoc,exact_195,Full,gemini/pro_exact_195,195,195,195,195,-1.5384615384615385,-7.179487179487179,4.102564102564102,paired percentile bootstrap (10000 resamples),False
+rq4-1,gemini,Gemini 3 Pro,inline,In-Traj,exact_195,Full,gemini/pro_exact_195_inline_use,195,0,195,0,,,,paired percentile bootstrap (10000 resamples),False
+rq4-1,gemini,Gemini 3 Pro,std,Raw-Traj,exact_195,Full,gemini/pro_exact_195_std,195,195,195,195,-2.564102564102564,-7.6923076923076925,2.564102564102564,paired percentile bootstrap (10000 resamples),False
+rq4-1,glm47,GLM-4.7,memory,Post-hoc,random_300,Random,glm47/pro_random_300,300,300,300,300,2.0,-1.3333333333333335,5.333333333333334,paired percentile bootstrap (10000 resamples),False
+rq4-1,glm47,GLM-4.7,inline,In-Traj,random_300,Random,glm47/pro_random_300_inline_use,300,300,300,300,4.666666666666667,1.0,8.666666666666668,paired percentile bootstrap (10000 resamples),False
+rq4-1,glm47,GLM-4.7,std,Raw-Traj,random_300,Random,glm47/pro_random_300_std,300,300,300,300,-4.0,-8.666666666666668,0.6666666666666667,paired percentile bootstrap (10000 resamples),False
+rq4-1,glm47,GLM-4.7,memory,Post-hoc,sim66_146,High,glm47/pro_sim66_146,146,146,146,146,2.054794520547945,-3.4246575342465753,8.21917808219178,paired percentile bootstrap (10000 resamples),False
+rq4-1,glm47,GLM-4.7,inline,In-Traj,sim66_146,High,glm47/pro_sim66_146_inline_use,146,146,146,146,4.794520547945205,-0.684931506849315,10.273972602739725,paired percentile bootstrap (10000 resamples),False
+rq4-1,glm47,GLM-4.7,std,Raw-Traj,sim66_146,High,glm47/pro_sim66_146_std,146,146,146,146,-15.068493150684931,-22.602739726027394,-8.21917808219178,paired percentile bootstrap (10000 resamples),False
+rq4-1,glm47,GLM-4.7,memory,Post-hoc,exact_195,Full,glm47/pro_exact_195,195,195,195,195,-4.615384615384616,-10.256410256410255,1.0256410256410255,paired percentile bootstrap (10000 resamples),False
+rq4-1,glm47,GLM-4.7,inline,In-Traj,exact_195,Full,glm47/pro_exact_195_inline_use,195,195,195,195,-3.5897435897435894,-10.256410256410255,3.076923076923077,paired percentile bootstrap (10000 resamples),False
+rq4-1,glm47,GLM-4.7,std,Raw-Traj,exact_195,Full,glm47/pro_exact_195_std,195,195,195,195,-15.897435897435896,-23.076923076923077,-9.230769230769232,paired percentile bootstrap (10000 resamples),False
+rq4-1,ds32,DeepSeek-3.2,memory,Post-hoc,random_300,Random,ds32/pro_random_300,300,300,300,300,4.0,0.0,8.0,paired percentile bootstrap (10000 resamples),False
+rq4-1,ds32,DeepSeek-3.2,inline,In-Traj,random_300,Random,ds32/pro_random_300_inline_use,300,300,300,300,6.0,2.3333333333333335,9.666666666666666,paired percentile bootstrap (10000 resamples),False
+rq4-1,ds32,DeepSeek-3.2,std,Raw-Traj,random_300,Random,ds32/pro_random_300_std,300,300,300,300,,,,paired percentile bootstrap (10000 resamples),True
+rq4-1,ds32,DeepSeek-3.2,memory,Post-hoc,sim66_146,High,ds32/pro_sim66_146,146,146,146,146,7.534246575342466,2.054794520547945,13.03082191780797,paired percentile bootstrap (10000 resamples),False
+rq4-1,ds32,DeepSeek-3.2,inline,In-Traj,sim66_146,High,ds32/pro_sim66_146_inline_use,146,146,146,146,4.794520547945205,-1.36986301369863,10.95890410958904,paired percentile bootstrap (10000 resamples),False
+rq4-1,ds32,DeepSeek-3.2,std,Raw-Traj,sim66_146,High,ds32/pro_sim66_146_std,146,146,146,146,,,,paired percentile bootstrap (10000 resamples),True
+rq4-1,ds32,DeepSeek-3.2,memory,Post-hoc,exact_195,Full,ds32/pro_exact_195,195,195,195,195,0.5128205128205128,-6.666666666666667,7.179487179487179,paired percentile bootstrap (10000 resamples),False
+rq4-1,ds32,DeepSeek-3.2,inline,In-Traj,exact_195,Full,ds32/pro_exact_195_inline_use,195,195,195,195,-4.102564102564102,-9.230769230769232,1.0256410256410255,paired percentile bootstrap (10000 resamples),False
+rq4-1,ds32,DeepSeek-3.2,std,Raw-Traj,exact_195,Full,ds32/pro_exact_195_std,195,195,195,195,,,,paired percentile bootstrap (10000 resamples),True

@@ -1,0 +1,22 @@
+[
+  {
+    "title": "reversetunnel.Server site management structure",
+    "content": "The `reversetunnel.Server` struct in `/app/lib/reversetunnel/srv.go` manages cluster connections through: `localSite *localSite` (single local cluster), `remoteSites []*remoteSite` (remote clusters), and `clusterPeers map[string]*clusterPeers`. Key methods operating on sites include `GetSites()`, `GetSite(name)`, `DrainConnections()`, `onSiteTunnelClose()`, and `fanOutProxies()`. When modifying site management logic, ensure all these methods are updated consistently."
+  },
+  {
+    "title": "Slice to single-instance refactoring pattern",
+    "content": "When refactoring from slice-based storage (e.g., `[]*localSite`) to single instance (`*localSite`), systematically update all affected methods: remove slice iteration, add nil checks for optional single instances, update allocation from append to direct assignment, and remove search functions like `findLocalCluster` that were used for slice lookups. Pattern found in `srv.go` lines 92-93, 585-588, 937-939, 974-976, 1038-1040."
+  },
+  {
+    "title": "Test mocking requirements in reversetunnel",
+    "content": "Test mocking in reversetunnel package requires implementing complete interfaces. When creating mock structs for `auth.ProxyAccessPoint` or similar interfaces, ensure all required methods are implemented including `Close()`, `GetCertAuthority()`, `GetClusterNetworkingConfig()`, etc. The project uses `clockwork.Clock` interface for time abstraction; use `clockwork.NewRealClock()` in tests unless a specific mock is needed."
+  },
+  {
+    "title": "Build and test commands for reversetunnel",
+    "content": "Build and test commands for reversetunnel package: `go build ./lib/reversetunnel/...` to compile, `go test ./lib/reversetunnel/... -v` to run tests, `go test ./lib/reversetunnel/... -race` to check for race conditions. The package is located at `/app/lib/reversetunnel/` with key files `srv.go`, `localsite.go`, and corresponding `*_test.go` files."
+  },
+  {
+    "title": "newlocalSite dependency injection pattern",
+    "content": "The `newlocalSite` function signature in `/app/lib/reversetunnel/localsite.go` accepts `*server` and domain name only, deriving dependencies from server: `srv.localAuthClient`, `srv.localAccessPoint`, `srv.PeerClient`, `srv.LocalAuthAddresses`. This pattern prevents duplicate cache construction by reusing the proxy's existing resource cache. When modifying this function, ensure it doesn't create new access points via `srv.newAccessPoint()`."
+  }
+]

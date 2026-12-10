@@ -1,0 +1,113 @@
+#### gpt:
+
+#play/pro_baseline|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": null, "fix_model": "gpt-5-2025-08-07"}
+#play/pro_passed_301_baseline|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "passed_301"}|{"mem_src": null, "fix_model": "gpt-5-2025-08-07"}
+#play/pro_failed_430_baseline|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "failed_430"}|{"mem_src": null, "fix_model": "gpt-5-2025-08-07"}
+#play/pro_repoqa|{"type": "swebenchpro", "subjects": "repo-qa", "use_filelist": true}|{"mem_src": null, "fix_model": "gpt-5-2025-08-07"}
+
+## static:
+
+#play/pro_exact_195|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195"}|{"mem_src": "bugfix", "mem_type": "static", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_sim66_146|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146"}|{"mem_src": "bugfix", "mem_type": "static", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_random_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300"}|{"mem_src": "bugfix", "mem_type": "static", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_passed_301_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "passed_301"}|{"mem_src": "bugfix", "mem_type": "static", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_failed_430_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "failed_430"}|{"mem_src": "bugfix", "mem_type": "static", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_self_repoqa|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": "self_repoqa", "mem_type": "static", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_multi_74|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multi_74"}|{"mem_src": "multi", "mem_type": "static", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_multirnd_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multirnd_300"}|{"mem_src": "multi", "mem_type": "static", "fix_model": "gpt-5-2025-08-07"}
+
+#play/report_exact_195|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195"}|{"mem_src": "bugfix", "mem_type": "static", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_sim66_146|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146"}|{"mem_src": "bugfix", "mem_type": "static", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_random_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300"}|{"mem_src": "bugfix", "mem_type": "static", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_passed_301_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "passed_301"}|{"mem_src": "bugfix", "mem_type": "static", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_failed_430_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "failed_430"}|{"mem_src": "bugfix", "mem_type": "static", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_self_repoqa|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": "self_repoqa", "mem_type": "static", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_multi_74|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multi_74"}|{"mem_src": "multi", "mem_type": "static", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_multirnd_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multirnd_300"}|{"mem_src": "multi", "mem_type": "static", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+
+## tool:
+
+#play/pro_baseline_inline_gen|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": null, "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_self_repoqa_inline_gen|{"type": "swebenchpro", "subjects": "repo-qa", "use_filelist": true}|{"mem_src": null, "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+
+###play/pro_exact_195_inline_gen|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195", "use_task_a": true}|{"mem_src": null, "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+###play/pro_sim66_146_inline_gen|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146", "use_task_a": true}|{"mem_src": null, "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+###play/pro_random_300_inline_gen|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300", "use_task_a": true}|{"mem_src": null, "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+###play/pro_passed_301_inline_gen|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "passed_301", "use_task_a": true}|{"mem_src": null, "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+###play/pro_failed_430_inline_gen|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "failed_430", "use_task_a": true}|{"mem_src": null, "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+
+#play/pro_exact_195_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195"}|{"mem_src": "play/pro_baseline_inline_gen", "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_sim66_146_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146"}|{"mem_src": "play/pro_baseline_inline_gen", "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_random_300_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300"}|{"mem_src": "play/pro_baseline_inline_gen", "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_passed_301_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "passed_301"}|{"mem_src": "play/pro_baseline_inline_gen", "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_failed_430_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "failed_430"}|{"mem_src": "play/pro_baseline_inline_gen", "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_self_repoqa_inline_use|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": "play/pro_self_repoqa_inline_gen", "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_multi_74_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multi_74_inline"}|{"mem_src": "multi", "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_multirnd_300_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multirnd_300_inline"}|{"mem_src": "multi", "mem_type": "tool", "fix_model": "gpt-5-2025-08-07"}
+
+#play/report_exact_195_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195"}|{"mem_src": "play/pro_baseline_inline_gen", "mem_type": "tool", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_sim66_146_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146"}|{"mem_src": "play/pro_baseline_inline_gen", "mem_type": "tool", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_random_300_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300"}|{"mem_src": "play/pro_baseline_inline_gen", "mem_type": "tool", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_passed_301_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "passed_301"}|{"mem_src": "play/pro_baseline_inline_gen", "mem_type": "tool", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_failed_430_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "failed_430"}|{"mem_src": "play/pro_baseline_inline_gen", "mem_type": "tool", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_self_repoqa_inline_use|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": "play/pro_self_repoqa_inline_gen", "mem_type": "tool", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_multi_74_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multi_74_inline"}|{"mem_src": "multi", "mem_type": "tool", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+#play/report_multirnd_300_inline_use|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multirnd_300_inline"}|{"mem_src": "multi", "mem_type": "tool", "mem_report": true, "fix_model": "gpt-5-2025-08-07"}
+
+## std:
+
+#play/pro_exact_195_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195"}|{"mem_src": "play/pro_baseline", "mem_type": "traj", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_sim66_146_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146"}|{"mem_src": "play/pro_baseline", "mem_type": "traj", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_random_300_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300"}|{"mem_src": "play/pro_baseline", "mem_type": "traj", "fix_model": "gpt-5-2025-08-07"}
+
+#play/pro_self_repoqa_std|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": "play/pro_repoqa", "mem_type": "traj", "fix_model": "gpt-5-2025-08-07"}
+
+#play/pro_passed_301_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "passed_301"}|{"mem_src": "play/pro_baseline", "mem_type": "traj", "fix_model": "gpt-5-2025-08-07"}
+#play/pro_failed_430_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "failed_430"}|{"mem_src": "play/pro_baseline", "mem_type": "traj", "fix_model": "gpt-5-2025-08-07"}
+
+#### mxx:
+
+#play/mxx_0105|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": "mxx_0105", "mem_type": "static", "skip_empty_mem": true, "fix_model": "gpt-5-2025-08-07"}
+
+#### gemini:
+
+#gemini/pro_baseline|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": null, "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_repoqa|{"type": "swebenchpro", "subjects": "repo-qa", "use_filelist": true}|{"mem_src": null, "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_baseline_again|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": null, "fix_model": "gemini-3-pro-preview-new"}
+
+#gemini/pro_exact_195|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195"}|{"mem_src": "gemini_bugfix", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_sim66_146|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146"}|{"mem_src": "gemini_bugfix", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_random_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300"}|{"mem_src": "gemini_bugfix", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_passed_305_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "gemini_passed_305"}|{"mem_src": "gemini_bugfix", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_failed_426_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "gemini_failed_426"}|{"mem_src": "gemini_bugfix", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_multi_74|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multi_74"}|{"mem_src": "gemini_multi", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_multirnd_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multirnd_300"}|{"mem_src": "gemini_multi", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_self_repoqa|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": "gemini_self_repoqa", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+
+#gemini/pro_baseline_inline_gen|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": null, "mem_type": "tool", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_self_repoqa_inline_gen|{"type": "swebenchpro", "subjects": "repo-qa", "use_filelist": true}|{"mem_src": null, "mem_type": "tool", "fix_model": "gemini-3-pro-preview-new"}
+
+#gemini/fromgpt_exact_195|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195"}|{"mem_src": "bugfix", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/fromgpt_sim66_146|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146"}|{"mem_src": "bugfix", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/fromgpt_random_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300"}|{"mem_src": "bugfix", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/fromgpt_passed_305_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "gemini_passed_305"}|{"mem_src": "bugfix", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/fromgpt_failed_426_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "gemini_failed_426"}|{"mem_src": "bugfix", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/fromgpt_multi_74|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multi_74"}|{"mem_src": "multi", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/fromgpt_multirnd_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multirnd_300"}|{"mem_src": "multi", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/fromgpt_self_repoqa|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": "self_repoqa", "mem_type": "static", "fix_model": "gemini-3-pro-preview-new"}
+
+#gemini/pro_exact_195_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195"}|{"mem_src": "gemini/pro_baseline", "mem_type": "traj", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_sim66_146_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146"}|{"mem_src": "gemini/pro_baseline", "mem_type": "traj", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_random_300_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300"}|{"mem_src": "gemini/pro_baseline", "mem_type": "traj", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_self_repoqa_std|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": "gemini/pro_repoqa", "mem_type": "traj", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_passed_305_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "gemini_passed_305"}|{"mem_src": "gemini/pro_baseline", "mem_type": "traj", "fix_model": "gemini-3-pro-preview-new"}
+#gemini/pro_failed_426_std|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "gemini_failed_426"}|{"mem_src": "gemini/pro_baseline", "mem_type": "traj", "fix_model": "gemini-3-pro-preview-new"}
+
+gemini/report_exact_195|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195"}|{"mem_src": "gemini_bugfix", "mem_type": "static", "mem_report": true, "fix_model": "gemini-3-pro-preview-new"}
+gemini/report_sim66_146|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146"}|{"mem_src": "gemini_bugfix", "mem_type": "static", "mem_report": true, "fix_model": "gemini-3-pro-preview-new"}
+gemini/report_random_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "random_300"}|{"mem_src": "gemini_bugfix", "mem_type": "static", "mem_report": true, "fix_model": "gemini-3-pro-preview-new"}
+gemini/report_passed_305_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "gemini_passed_305"}|{"mem_src": "gemini_bugfix", "mem_type": "static", "mem_report": true, "fix_model": "gemini-3-pro-preview-new"}
+gemini/report_failed_426_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "gemini_failed_426"}|{"mem_src": "gemini_bugfix", "mem_type": "static", "mem_report": true, "fix_model": "gemini-3-pro-preview-new"}
+gemini/report_multi_74|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multi_74"}|{"mem_src": "gemini_multi", "mem_type": "static", "mem_report": true, "fix_model": "gemini-3-pro-preview-new"}
+gemini/report_multirnd_300|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "multirnd_300"}|{"mem_src": "gemini_multi", "mem_type": "static", "mem_report": true, "fix_model": "gemini-3-pro-preview-new"}
+gemini/report_self_repoqa|{"type": "swebenchpro", "subjects": "all"}|{"mem_src": "gemini_self_repoqa", "mem_type": "static", "mem_report": true, "fix_model": "gemini-3-pro-preview-new"}

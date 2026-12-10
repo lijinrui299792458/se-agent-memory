@@ -1,0 +1,33 @@
+\begingroup
+\fontsize{9pt}{10.5pt}\selectfont
+\setlength{\tabcolsep}{2.2pt}
+\begin{longtable}{@{}llllrrrr@{}}
+\caption{Same-task pass/fail-classified results for GPT-5.}\label{tab:supp-same-task-gpt5}\\
+\toprule
+Setting & Class & Classification basis & Configuration & Pass/Total & Rate (\%) & Rounds & Pass rounds \\
+\midrule
+\endfirsthead
+\toprule
+Setting & Class & Classification basis & Configuration & Pass/Total & Rate (\%) & Rounds & Pass rounds \\
+\midrule
+\endhead
+\midrule
+\multicolumn{8}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Same-Task & Pass & Standard & Baseline & 249/301 & 82.7 & 46.54 & 41.69 \\
+Same-Task & Pass & Standard & Post-hoc & 266/301 & 88.4 & 38.48 & 36.50 \\
+Same-Task & Pass & Standard & Raw-Traj & 290/301 & 96.3 & 21.20 & 20.74 \\
+\addlinespace[1.5pt]
+Same-Task & Pass & Recording & Baseline & 235/293 & 80.2 & 45.84 & 41.25 \\
+Same-Task & Pass & Recording & In-Traj & 262/293 & 89.4 & 41.15 & 39.74 \\
+\addlinespace[1.5pt]
+Same-Task & Fail & Standard & Baseline & 42/430 & 9.8 & 60.54 & 52.33 \\
+Same-Task & Fail & Standard & Post-hoc & 34/430 & 7.9 & 52.48 & 44.24 \\
+Same-Task & Fail & Standard & Raw-Traj & 7/430 & 1.6 & 33.42 & 27.29 \\
+\addlinespace[1.5pt]
+Same-Task & Fail & Recording & Baseline & 56/438 & 12.8 & 60.75 & 51.52 \\
+Same-Task & Fail & Recording & In-Traj & 41/438 & 9.4 & 56.78 & 49.85 \\
+\end{longtable}
+\endgroup

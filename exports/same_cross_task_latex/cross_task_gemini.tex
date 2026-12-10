@@ -1,0 +1,61 @@
+\begingroup
+\fontsize{9pt}{10.5pt}\selectfont
+\setlength{\tabcolsep}{2.2pt}
+\begin{longtable}{@{}llllrrrr@{}}
+\caption{Cross-task pass/fail-classified results for Gemini-3-Pro.}\label{tab:supp-cross-task-gemini}\\
+\toprule
+Setting & Class & Classification basis & Configuration & Pass/Total & Rate (\%) & Rounds & Pass rounds \\
+\midrule
+\endfirsthead
+\toprule
+Setting & Class & Classification basis & Configuration & Pass/Total & Rate (\%) & Rounds & Pass rounds \\
+\midrule
+\endhead
+\midrule
+\multicolumn{8}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Full-Coverage & Source-Pass & Standard & Baseline & 39/64 & 60.9 & 34.42 & 35.79 \\
+Full-Coverage & Source-Pass & Standard & Post-hoc & 36/64 & 56.2 & 34.69 & 31.83 \\
+Full-Coverage & Source-Pass & Standard & Raw-Traj & 36/64 & 56.2 & 30.77 & 26.64 \\
+\addlinespace[1.5pt]
+Full-Coverage & Source-Pass & Recording & Baseline & 48/80 & 60.0 & 35.44 & 36.81 \\
+Full-Coverage & Source-Pass & Recording & In-Traj & --/80 & -- & -- & -- \\
+\addlinespace[1.5pt]
+Full-Coverage & Source-Fail & Standard & Baseline & 61/131 & 46.6 & 38.11 & 41.44 \\
+Full-Coverage & Source-Fail & Standard & Post-hoc & 61/131 & 46.6 & 39.24 & 35.39 \\
+Full-Coverage & Source-Fail & Standard & Raw-Traj & 59/131 & 45.0 & 33.84 & 31.08 \\
+\addlinespace[1.5pt]
+Full-Coverage & Source-Fail & Recording & Baseline & 52/115 & 45.2 & 37.92 & 41.48 \\
+Full-Coverage & Source-Fail & Recording & In-Traj & --/115 & -- & -- & -- \\
+\addlinespace[1.5pt]
+High-Coverage & Source-Pass & Standard & Baseline & 19/44 & 43.2 & 41.43 & 35.21 \\
+High-Coverage & Source-Pass & Standard & Post-hoc & 20/44 & 45.5 & 44.77 & 35.35 \\
+High-Coverage & Source-Pass & Standard & Raw-Traj & 24/44 & 54.5 & 35.84 & 32.50 \\
+\addlinespace[1.5pt]
+High-Coverage & Source-Pass & Recording & Baseline & 25/58 & 43.1 & 39.48 & 36.96 \\
+High-Coverage & Source-Pass & Recording & In-Traj & --/58 & -- & -- & -- \\
+\addlinespace[1.5pt]
+High-Coverage & Source-Fail & Standard & Baseline & 37/102 & 36.3 & 39.74 & 38.70 \\
+High-Coverage & Source-Fail & Standard & Post-hoc & 39/102 & 38.2 & 43.40 & 39.03 \\
+High-Coverage & Source-Fail & Standard & Raw-Traj & 38/102 & 37.3 & 38.40 & 36.63 \\
+\addlinespace[1.5pt]
+High-Coverage & Source-Fail & Recording & Baseline & 31/88 & 35.2 & 40.75 & 37.97 \\
+High-Coverage & Source-Fail & Recording & In-Traj & --/88 & -- & -- & -- \\
+\addlinespace[1.5pt]
+Random & Source-Pass & Standard & Baseline & 69/131 & 52.7 & 40.18 & 37.71 \\
+Random & Source-Pass & Standard & Post-hoc & 61/131 & 46.6 & 38.91 & 33.21 \\
+Random & Source-Pass & Standard & Raw-Traj & 64/131 & 48.9 & 35.31 & 31.39 \\
+\addlinespace[1.5pt]
+Random & Source-Pass & Recording & Baseline & 73/129 & 56.6 & 40.28 & 37.19 \\
+Random & Source-Pass & Recording & In-Traj & --/129 & -- & -- & -- \\
+\addlinespace[1.5pt]
+Random & Source-Fail & Standard & Baseline & 82/169 & 48.5 & 42.15 & 37.39 \\
+Random & Source-Fail & Standard & Post-hoc & 79/169 & 46.7 & 39.97 & 36.89 \\
+Random & Source-Fail & Standard & Raw-Traj & 78/169 & 46.2 & 37.80 & 34.28 \\
+\addlinespace[1.5pt]
+Random & Source-Fail & Recording & Baseline & 78/171 & 45.6 & 42.06 & 37.86 \\
+Random & Source-Fail & Recording & In-Traj & --/171 & -- & -- & -- \\
+\end{longtable}
+\endgroup

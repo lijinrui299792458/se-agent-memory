@@ -1,0 +1,14 @@
+#### ds32:
+
+#ds32/pro_baseline|{"type": "swebenchpro", "subjects": "all", "workers": 22}|{"mem_src": null, "fix_model": "deepseek-chat"}
+#ds32/pro_baseline_again|{"type": "swebenchpro", "subjects": "all", "workers": 22}|{"mem_src": null, "fix_model": "deepseek-chat"}
+#ds32/pro_repoqa|{"type": "swebenchpro", "subjects": "repo-qa", "use_filelist": true, "workers": 22}|{"mem_src": null, "fix_model": "deepseek-chat"}
+
+#ds32/pro_exact_195|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "exact_195", "workers": 22}|{"mem_src": "ds32_bugfix", "mem_type": "static", "fix_model": "deepseek-chat"}
+#ds32/pro_sim66_146|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "sim66_146", "workers": 12}|{"mem_src": "ds32_bugfix", "mem_type": "static", "fix_model": "deepseek-chat"}
+
+#play/mxx_0109|{"type": "swebenchpro", "subjects": "all", "workers": 20}|{"mem_src": "mxx_0109", "mem_type": "static", "skip_empty_mem": true, "fix_model": "gpt-5-2025-08-07"}
+#play/mxx_0109|{"type": "swebenchpro", "subjects": "all", "workers": 20}|{"mem_src": "mxx_0109", "mem_type": "static", "skip_empty_mem": true, "fix_model": "gpt-5-2025-08-07"}
+
+#ds32/pro_passed_272_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "ds32_passed_272", "workers": 5}|{"mem_src": "ds32_bugfix", "mem_type": "static", "fix_model": "deepseek-chat"}
+#ds32/pro_failed_459_mem|{"type": "swebenchpro", "subjects": "memory-link", "mem_variant": "ds32_failed_459", "workers": 8}|{"mem_src": "ds32_bugfix", "mem_type": "static", "fix_model": "deepseek-chat"}

@@ -1,0 +1,17 @@
+﻿figure,model,model_label,method,method_label,variant,variant_label,run,expected_n,method_found_n,baseline_found_n,paired_n,delta_percentage_points,ci95_low,ci95_high,ci_method,excluded_from_figure
+rq4-2,gpt5,GPT-5,memory,Post-hoc,multirnd_300,Multi- Random,play/pro_multirnd_300,300,300,300,300,3.0,-1.3333333333333335,7.333333333333333,paired percentile bootstrap (10000 resamples),False
+rq4-2,gpt5,GPT-5,inline,In-Traj,multirnd_300,Multi- Random,play/pro_multirnd_300_inline_use,300,300,300,300,5.666666666666666,1.3333333333333335,10.0,paired percentile bootstrap (10000 resamples),False
+rq4-2,gpt5,GPT-5,memory,Post-hoc,multi_74,Multi- Coverage,play/pro_multi_74,74,74,74,74,0.0,-10.81081081081081,10.81081081081081,paired percentile bootstrap (10000 resamples),False
+rq4-2,gpt5,GPT-5,inline,In-Traj,multi_74,Multi- Coverage,play/pro_multi_74_inline_use,74,74,74,74,2.7027027027027026,-8.108108108108109,13.513513513513514,paired percentile bootstrap (10000 resamples),False
+rq4-2,gemini,Gemini 3 Pro,memory,Post-hoc,multirnd_300,Multi- Random,gemini/pro_multirnd_300,300,300,300,300,1.6666666666666667,-2.3333333333333335,5.666666666666666,paired percentile bootstrap (10000 resamples),False
+rq4-2,gemini,Gemini 3 Pro,inline,In-Traj,multirnd_300,Multi- Random,gemini/pro_multirnd_300_inline_use,300,0,300,0,,,,paired percentile bootstrap (10000 resamples),False
+rq4-2,gemini,Gemini 3 Pro,memory,Post-hoc,multi_74,Multi- Coverage,gemini/pro_multi_74,74,74,74,74,1.3513513513513513,-5.405405405405405,8.108108108108109,paired percentile bootstrap (10000 resamples),False
+rq4-2,gemini,Gemini 3 Pro,inline,In-Traj,multi_74,Multi- Coverage,gemini/pro_multi_74_inline_use,74,0,74,0,,,,paired percentile bootstrap (10000 resamples),False
+rq4-2,glm47,GLM-4.7,memory,Post-hoc,multirnd_300,Multi- Random,glm47/pro_multirnd_300,300,300,300,300,-1.0,-4.666666666666667,2.666666666666667,paired percentile bootstrap (10000 resamples),False
+rq4-2,glm47,GLM-4.7,inline,In-Traj,multirnd_300,Multi- Random,glm47/pro_multirnd_300_inline_use,300,300,300,300,1.3333333333333335,-2.3333333333333335,5.0,paired percentile bootstrap (10000 resamples),False
+rq4-2,glm47,GLM-4.7,memory,Post-hoc,multi_74,Multi- Coverage,glm47/pro_multi_74,74,74,74,74,0.0,-8.108108108108109,6.790540540540049,paired percentile bootstrap (10000 resamples),False
+rq4-2,glm47,GLM-4.7,inline,In-Traj,multi_74,Multi- Coverage,glm47/pro_multi_74_inline_use,74,74,74,74,8.108108108108109,-1.3513513513513513,17.56756756756757,paired percentile bootstrap (10000 resamples),False
+rq4-2,ds32,DeepSeek-3.2,memory,Post-hoc,multirnd_300,Multi- Random,ds32/pro_multirnd_300,300,300,300,300,3.6666666666666665,-0.6666666666666667,8.0,paired percentile bootstrap (10000 resamples),False
+rq4-2,ds32,DeepSeek-3.2,inline,In-Traj,multirnd_300,Multi- Random,ds32/pro_multirnd_300_inline_use,300,300,300,300,0.33333333333333337,-3.6666666666666665,4.333333333333334,paired percentile bootstrap (10000 resamples),False
+rq4-2,ds32,DeepSeek-3.2,memory,Post-hoc,multi_74,Multi- Coverage,ds32/pro_multi_74,74,74,74,74,4.054054054054054,-4.054054054054054,13.513513513513514,paired percentile bootstrap (10000 resamples),False
+rq4-2,ds32,DeepSeek-3.2,inline,In-Traj,multi_74,Multi- Coverage,ds32/pro_multi_74_inline_use,74,74,74,74,-4.054054054054054,-12.162162162162163,4.054054054054054,paired percentile bootstrap (10000 resamples),False

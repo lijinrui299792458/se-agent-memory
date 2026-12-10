@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Handle zero division in ratings aggregation",
+    "content": "The `work_ratings_summary_from_counts` function in `/app/openlibrary/core/ratings.py` must handle zero total counts by checking `total_count > 0` before division to avoid ZeroDivisionError. When total is 0, set `ratings_average` to 0."
+  },
+  {
+    "title": "Solr JSON facet query structure for authors",
+    "content": "Author Solr updater in `/app/openlibrary/solr/updater/author.py` uses JSON facet queries via POST to `/query` endpoint. The facet query structure includes: `sum(field_name)` for numeric aggregations and `{\"type\": \"terms\", \"field\": \"...\", \"limit\": -1}` for term facets. Subject facets are: 'subject', 'time', 'person', 'place'."
+  },
+  {
+    "title": "AbstractSolrBuilder automatic property collection",
+    "content": "The `AbstractSolrBuilder.build()` method in `/app/openlibrary/solr/updater/abstract.py` automatically iterates over all non-private properties (excluding those starting with `_`) and adds them to the Solr document. Empty lists/strings are skipped by default. Override `build()` when needing to merge additional computed data."
+  },
+  {
+    "title": "Maintain backward compatibility for Solr facets",
+    "content": "For backward compatibility when updating Solr facet structures, check both new format (`facets.<field>.buckets`) and old format (`facet_counts.facet_fields`). This allows gradual migration without breaking existing code that may return either format."
+  },
+  {
+    "title": "Robust error handling for async Solr requests",
+    "content": "When implementing async Solr updaters with HTTP requests, wrap httpx calls in try/except catching `httpx.HTTPError`, `KeyError`, and `ValueError`. Log warnings with logger and provide safe defaults (e.g., 0 for aggregates) instead of crashing to ensure valid documents are always produced."
+  },
+  {
+    "title": "Solr aggregate data type definitions",
+    "content": "Key TypedDicts for Solr data: `WorkRatingsSummary` in `/app/openlibrary/core/ratings.py` (keys: ratings_average, ratings_sortable, ratings_count, ratings_count_1-5), `WorkReadingLogSolrSummary` in `/app/openlibrary/solr/data_provider.py` (keys: readinglog_count, want_to_read_count, currently_reading_count, already_read_count)."
+  },
+  {
+    "title": "Safe extraction with default values for aggregates",
+    "content": "When extracting aggregate values from Solr responses that may be missing, use `dict.get('key', 0)` pattern to default to 0 instead of raising KeyError. This is critical for `build_ratings()` and `build_reading_log()` methods where fields might be absent."
+  }
+]

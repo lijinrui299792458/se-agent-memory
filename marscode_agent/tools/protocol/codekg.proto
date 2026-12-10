@@ -1,0 +1,433 @@
+syntax = "proto3";
+
+option go_package = "./protocol";
+
+package protocol;
+
+message Empty {}
+
+message Error {
+  string message = 1;
+  string stack = 2;
+}
+
+message InitEnvValueRequest {
+  string knowledgebaseID = 1;
+  string ideVersion = 2;
+  string extensionVersion = 3;
+  int64 versionCode = 4;
+  string region = 5;
+  string host = 6;
+  string appID = 7;
+  bool isExternal = 8;
+  string storagePath = 9;
+  string port = 10;
+  int64 limitCpu = 11;
+  bool isA0 = 12;
+  string ideID = 13;
+}
+
+message RefreshTokenRequest {
+  string token = 1;
+
+
+  string userID = 10;
+}
+
+message RefreshTokenResponse {
+  int32 code = 1;
+  Error error = 2;
+}
+
+message InitEnvValueResponse {
+  int32 code = 1;
+  Error error = 2;
+}
+
+message InitRequest {
+  repeated string projects = 1;
+
+
+  string userID = 10;
+}
+
+message InitResponse {
+  int32 code = 1;
+  Error error = 2;
+}
+
+message DocumentRequest {
+  repeated string uri = 1;
+
+
+  string userID = 10;
+}
+
+message DocumentResponse {
+  int32 code = 1;
+  Error error = 2;
+}
+
+message DeleteProjectRequest {
+  string projectID = 1;
+
+  string userID = 10;
+}
+
+message DeleteProjectResponse {
+  int32 code = 1;
+  Error error = 2;
+}
+
+message SelectCode {
+  int32 startLine = 5;
+  int32 endLine = 6;
+  string content = 7;
+  string URI = 8;
+}
+
+message QueryRequest {
+   string type = 1;
+   string intent = 2;
+   string userMessage = 3;
+   repeated string projectID = 4;
+   SelectCode selectCode = 5;
+   string sessionID = 6;
+
+   string userID = 10;
+}
+
+message QueryResponse {
+  int32 code = 1;
+  Error error = 2;
+  string ckgEntityJson = 3;
+  string ckgReferenceJson = 4;
+}
+
+message RetrieveEntityRequest {
+  string userMessage = 1;
+  repeated string projectID = 2;
+  SelectCode selectCode = 3;
+  string sessionID = 4;
+
+  string userID = 10;
+}
+
+enum EntityType {
+  file = 0;
+  folder = 1;
+  file_top_level = 2;
+  clazz = 3;
+  class_top_level = 4;
+  method = 5;
+  code_chunk = 6;
+  text = 7;
+}
+
+message Attribute {
+  repeated string content = 1;
+  string simplifiedContent = 2;
+  string comment = 3;
+  string signature = 4;
+  int32 startLine = 5;
+  int32 endLine = 6;
+  bool isTest = 7;
+  repeated string aliasName = 8;
+  repeated string externalInfo = 9;
+}
+
+message Entity {
+  string id = 1;
+  string name = 2;
+  string uri = 3;
+  EntityType type = 4;
+  Attribute attribute = 5;
+  bool containsSelectedCode = 6;
+}
+
+message ProjectEntity {
+  string projectID = 1;
+  repeated Entity entity = 2;
+}
+
+message RetrieveEntityResponse {
+  int32 code = 1;
+  Error error = 2;
+  repeated ProjectEntity result = 3;
+}
+
+message RetrieveRelationRequest {
+  string projectID = 1;
+  string entityID = 2;
+  SelectCode selectCode = 3;
+
+  string userID = 10;
+}
+
+message CodeVariable {
+  string content = 1;
+
+  bool isSelectedCode = 10;
+}
+
+message TextVariable {
+  string content = 1;
+}
+
+message FileInfo {
+  string path = 1;
+  string content = 2;
+}
+
+message FolderVariable {
+  string FolderTree = 1;
+  repeated FileInfo usefulFiles = 2;
+}
+
+message FileVariable {
+  string content = 1;
+  string simplifiedContent = 2;
+  string comment = 3;
+}
+
+message FileTopLevelVariable {
+  string content = 1;
+}
+
+message ClassMember {
+  string content = 1;
+}
+
+message ClassVariable {
+  string name = 1;
+  string comment = 2;
+  string content = 3;
+  repeated ClassMember members = 4;
+  repeated MethodInfo methods = 5;
+  repeated MethodInfo testFunctions = 6;
+}
+
+message ClassTopLevelVariable {
+  string content = 1;
+}
+
+message MethodInfo {
+  string name = 1;
+  string signature = 2;
+  string comment = 3;
+  string body = 4;
+  string uri = 5;
+  int32 startLine = 6;
+  int32 endLine = 7;
+}
+
+message MethodVariable {
+  string name = 1;
+  string signature = 2;
+  string comment = 3;
+  string content = 4;
+  repeated MethodInfo callers = 5;
+  repeated MethodInfo callees = 6;
+  repeated MethodInfo testFunctions = 7;
+}
+
+message ClassInfo {
+  string name = 1;
+  string comment = 2;
+  string body = 3;
+  int32 startLine = 4;
+  int32 endLine = 5;
+}
+
+message SelectCodeVariable {
+  string content = 1;
+  repeated MethodInfo method = 2;
+  repeated ClassInfo class = 3;
+  repeated MethodInfo callees = 4;
+
+  string fileContent = 10;
+  string fileSimplifiedContent = 11;
+}
+
+message Variable {
+  string uri = 1;
+  CodeVariable codeVariable = 2;
+  TextVariable textVariable = 3;
+  FolderVariable folderVariable = 4;
+  FileVariable fileVariable = 5;
+  FileTopLevelVariable fileTopLevelVariable = 6;
+  ClassVariable classVariable = 7;
+  ClassTopLevelVariable classTopLevelVariable = 8;
+  MethodVariable methodVariable = 9;
+  SelectCodeVariable selectCodeVariable = 10;
+}
+
+message Reference {
+  int32 startLine = 1;
+  int32 endLine = 2;
+  string uri = 3;
+}
+
+message RetrieveRelationResponse {
+  int32 code = 1;
+  Error error = 2;
+  Variable variable = 3;
+  repeated Reference reference = 4;
+}
+
+message ProjectBuildStatus {
+  string status = 1;
+  float progress = 2;
+}
+
+message GetBuildStatusResponse {
+  int32 code = 1;
+  Error error = 2;
+  map<string, ProjectBuildStatus> status = 3;
+}
+
+message ReportCodeKGDataResponse {
+  int32 code = 1;
+  Error error = 2;
+  string dataJson = 3;
+}
+
+message GetEntityNotesRequest {
+  string projectId = 1;
+  NoteTypeEnum type = 2;
+  string name = 3;
+  string scopeName = 4;
+  string model = 5;
+  bool ignoreCache = 6;
+
+  string userId = 10;
+}
+
+enum NoteTypeEnum {
+  FILE = 0;
+  CLASS = 1;
+  METHOD = 2;
+}
+
+message GetEntityNotesResponse {
+  int32 code = 1;
+  Error error = 2;
+  NoteData data = 3;
+}
+
+message NoteData {
+  NoteTypeEnum type = 1;
+  string entityId = 2;
+  string summary = 3;
+  repeated NoteParamData paramData = 4;
+  repeated NoteReturnData returnData = 5;
+  repeated NoteAttrData attrData = 6;
+  repeated NoteMethodData methodData = 7;
+}
+
+message NoteParamData {
+  string name = 1;
+  string description = 2;
+}
+
+message NoteReturnData {
+  int32 index = 1;
+  string description = 2;
+}
+
+message NoteAttrData {
+  string name = 1;
+  string description = 2;
+}
+
+message NoteMethodData {
+  string signature = 1;
+}
+
+message BuildLogicGraphRequest {
+  string projectId = 1;
+  string methodName = 2;
+  string methodScope = 3;
+  string file = 4;
+  string model = 5;
+  bool ignoreCache = 6;
+
+  string userId = 10;
+}
+
+message BuildLogicGraphResponse {
+  int32 code = 1;
+  Error error = 2;
+  BuildStep step = 3;
+  ProcessInfo processInfo = 4;
+  GraphResult graphResult = 5;
+}
+
+enum BuildStep {
+  QUERY_INVOCATION_RELATION = 0;
+  GENERATE_METHOD_SUMMARIES = 1;
+  IDENTIFY_SIGNIFICANT_METHODS = 2;
+  BUILD_LOGIC_GRAPH = 3;
+  DONE = 4;
+}
+
+message ProcessInfo {
+  int32 involvedMethodCount = 1;
+  int32 summaryCachedMethodCount = 2;
+  int32 significantMethodCount = 3;
+  int32 normalBlockCount = 4;
+  int32 branchBlockCount = 5;
+}
+
+message GraphResult {
+  repeated MethodGraph graphs = 1;
+  repeated Extract extracts = 2;
+}
+
+message MethodGraph {
+  string id = 1;
+  string file = 2;
+  bool isEntry = 3;
+  repeated Node nodes = 4;
+  repeated Edge edges = 5;
+}
+
+message Node {
+  int32 id = 1;
+  string label = 2;
+  string type = 3;
+  int32 startLine = 4;
+  int32 endLine = 5;
+}
+
+message Edge {
+  int32 from = 1;
+  int32 to = 2;
+  string label = 3;
+}
+
+message Extract {
+  string fromMethodId = 1;
+  int32 fromNodeId = 2;
+  string extractMethodId = 3;
+}
+
+// CodeKG service definition.
+service CodeKG {
+  rpc Ping (Empty) returns (Empty) {}
+  rpc Init (InitRequest) returns (InitResponse) {}
+  rpc DocumentCreate (DocumentRequest) returns (DocumentResponse) {}
+  rpc DocumentChange (DocumentRequest) returns (DocumentResponse) {}
+  rpc DocumentDelete (DocumentRequest) returns (DocumentResponse) {}
+  rpc DocumentSelect (DocumentRequest) returns (DocumentResponse) {}
+  rpc GetBuildStatus (Empty) returns (GetBuildStatusResponse) {}
+  rpc DeleteProject (DeleteProjectRequest) returns (DeleteProjectResponse) {}
+  rpc Query (QueryRequest) returns (QueryResponse) {}
+  rpc RetrieveRelation (RetrieveRelationRequest) returns (RetrieveRelationResponse) {}
+  rpc RetrieveEntity (RetrieveEntityRequest) returns (RetrieveEntityResponse) {}
+  rpc InitEnvValue (InitEnvValueRequest) returns (InitEnvValueResponse) {}
+  rpc RefreshToken (RefreshTokenRequest) returns (RefreshTokenResponse) {}
+  rpc ReportCodeKGData (Empty) returns (stream ReportCodeKGDataResponse) {}
+  rpc GetEntityNotes (GetEntityNotesRequest) returns (GetEntityNotesResponse) {}
+  rpc BuildLogicGraph (BuildLogicGraphRequest) returns (stream BuildLogicGraphResponse) {}
+}

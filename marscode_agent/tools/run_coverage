@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+import os
+import sys
+import coverage
+import argparse
+
+def analyze_coverage(test_script_path, project_dir):
+    # 确保路径是绝对路径
+    test_script_path = os.path.abspath(test_script_path)
+    project_dir = os.path.abspath(project_dir)
+
+    # 检查输入路径是否有效
+    if not os.path.isfile(test_script_path):
+        print(f"测试脚本路径无效: {test_script_path}")
+        return
+    if not os.path.isdir(project_dir):
+        print(f"工程目录路径无效: {project_dir}")
+        return
+
+    # 创建 Coverage 对象并启用分支覆盖率
+    cov = coverage.Coverage(source=[project_dir], branch=True)
+    cov.start()
+
+    # 运行测试脚本
+    try:
+        exec(open(test_script_path).read(), {"__name__": "__main__"})
+    except Exception as e:
+        print(f"运行测试脚本时出错: {e}")
+        return
+    finally:
+        cov.stop()
+        cov.save()
+
+    # 报告覆盖率
+    cov_data = cov.get_data()
+    total_covered_lines = 0
+    for file in cov_data.measured_files():
+        if file.startswith(project_dir):
+            print(f"{file}:")
+            # 使用 'analysis' 获取覆盖信息
+            analysis = cov.analysis(file)
+            executed_lines = analysis[1]
+            total_covered_lines += len(executed_lines)  
+
+            with open(file, 'r') as f:
+                lines = f.readlines()
+
+            for line in executed_lines:
+                content = lines[line - 1].rstrip() # 注意行号从1开始，list索引从0开始
+                print(f"【{line}】{content}")
+    print(f"\n总覆盖行数: {total_covered_lines}")
+
+def main():
+    parser = argparse.ArgumentParser(description="代码覆盖率分析工具")
+    parser.add_argument("-t",'--test_script', help="测试脚本的绝对路径", required=True)
+    parser.add_argument("-p",'--project_path', help="工程目录的绝对路径", required=True)
+
+    args = parser.parse_args()
+
+    analyze_coverage(args.test_script, args.project_path)
+
+if __name__ == "__main__":
+    main()

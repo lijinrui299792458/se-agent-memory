@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Author import priority order",
+    "content": "Author import system uses priority-based matching: Open Library key (highest) > remote_ids (external identifiers like VIAF, Goodreads) > traditional name and date matching (lowest). This ensures deterministic, accurate author matching when importing from external sources."
+  },
+  {
+    "title": "Author remote ID merging behavior",
+    "content": "The Author class in openlibrary/core/models.py has a merge_remote_ids(incoming_ids: dict) -> tuple[dict, int] method that merges external identifiers while detecting conflicts. Returns merged remote IDs and count of matches. Raises AuthorRemoteIdConflictError (ValueError subclass) if same identifier type has different values."
+  },
+  {
+    "title": "Author import codebase organization",
+    "content": "Author import functionality is primarily in openlibrary/catalog/add_book/ directory with load_book.py containing core logic (find_entity, import_author, find_author_by_remote_id) and __init__.py containing constants like SUSPECT_DATE_EXEMPT_SOURCES (excludes wikisource from date scrutiny)."
+  },
+  {
+    "title": "Author import testing pattern",
+    "content": "When running tests for catalog/add_book, use mock_site fixture from openlibrary.conftest which provides a mock database. The test pattern is: create test data with mock_site.save(), then test import functions that query web.ctx.site.things(). All 168 existing tests pass after adding remote_ids support."
+  },
+  {
+    "title": "Remote IDs query pattern in OL",
+    "content": "External identifiers (remote_ids) are stored as a dictionary on Author objects keyed by source name (e.g., remote_ids['viaf'], remote_ids['goodreads']). The import system can match authors by these identifiers via queries like {type: '/type/author', 'remote_ids.viaf': '123456'} using web.ctx.site.things()."
+  }
+]

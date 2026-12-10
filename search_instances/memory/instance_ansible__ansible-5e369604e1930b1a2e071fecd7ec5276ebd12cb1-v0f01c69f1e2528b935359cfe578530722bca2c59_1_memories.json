@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Queue-based worker display pattern",
+    "content": "Display output from forked worker processes must use queue-based communication (DisplaySend via FinalQueue.send_display) to avoid interleaved output and shutdown deadlocks. The parent process consumes these messages in the strategy results loop at lib/ansible/plugins/strategy/__init__.py's results_thread_main function."
+  },
+  {
+    "title": "Display Singleton forking behavior",
+    "content": "The Display class is a Singleton. When implementing changes that affect Display behavior across processes, be aware that forked child processes inherit a copy of the parent's Display singleton instance. This allows workers to have independent _final_q settings after calling display.set_queue() in their _run() method."
+  },
+  {
+    "title": "Thread-safe Display with lock",
+    "content": "To make Display.display thread-safe in the parent process, wrap the output logic with 'with self._lock:' (threading.Lock). In forked workers where _final_q is set, skip the lock acquisition and send messages to the queue instead to avoid deadlock."
+  },
+  {
+    "title": "Display Singleton testing isolation",
+    "content": "Test cases that modify Display singleton state can fail when run together because the Singleton is shared. Isolate tests or reset Display._Singleton__instance = None between tests. This applies to any code using the Singleton metaclass from lib/ansible/utils/singleton.py."
+  },
+  {
+    "title": "Flush stdout/stderr in cleanup",
+    "content": "TaskQueueManager.cleanup() must flush both sys.stdout and sys.stderr to ensure buffered output is written before process termination. This is critical after implementing queue-based display to prevent data loss during shutdown."
+  },
+  {
+    "title": "Worker queue initialization",
+    "content": "Worker processes should call display.set_queue(self._final_q) at the start of WorkerProcess._run() to redirect all Display.display() calls to the queue. This replaces the previous workaround of redirecting stdout/stderr to /dev/null at process exit."
+  }
+]

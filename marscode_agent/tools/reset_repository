@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+import subprocess
+import argparse
+
+def git_restore(project_path):
+    """
+    Executes 'git restore .' command on the specified project path.
+    """
+    reset_command = f"cd {project_path} && git restore ."
+    try:
+        # 执行重置命令，并捕获输出
+        reset_result = subprocess.run(reset_command, shell=True, check=True, text=True, capture_output=True)
+        print("Reset successful.", reset_result.stdout)
+    except subprocess.CalledProcessError as e:
+        # 如果发生错误，打印错误信息
+        print("An error occurred while trying to reset:", e.stderr)
+
+def main():
+    parser = argparse.ArgumentParser(description="Restore all modifications in a git repository to original state")
+    # 为命令行参数添加短选项 `-p`
+    parser.add_argument("-p", "--project_path", type=str, required=True, help="Path to the root directory of the git project")
+    
+    args = parser.parse_args()
+    git_restore(args.project_path)
+
+if __name__ == "__main__":
+    main()

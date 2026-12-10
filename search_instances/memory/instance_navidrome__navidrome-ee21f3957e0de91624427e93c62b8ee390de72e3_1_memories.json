@@ -1,0 +1,10 @@
+[
+  {
+    "title": "UserPropsRepository requires explicit userId",
+    "content": "`UserPropsRepository` methods (Put, Get, Delete, DefaultGet) defined in `/app/model/user_props.go` require an explicit `userId` parameter. The implementation in `/app/persistence/user_props_repository.go` uses this ID for SQL queries, while wrappers like `sessionKeys` in `/app/core/agents/lastfm/session_keys.go` handle the extraction of the user from the request context."
+  },
+  {
+    "title": "Mocking strategy for user-scoped data",
+    "content": "When mocking user-scoped repositories in tests, ensure data isolation by using composite keys (e.g., `userID + \"_\" + key`) for internal map storage. This pattern, used in `/app/tests/mock_user_props_repo.go`, avoids reliance on internal state fields and provides stable, isolated test data without database dependencies."
+  }
+]

@@ -1,0 +1,4 @@
+﻿signal,error_count,all_errors,share_of_errors_pct
+context proxy >= 450k chars,66,70,94.28571428571429
+injected memories >= 350k chars,57,70,81.42857142857143
+last tool output >= 1k chars,42,70,60.0

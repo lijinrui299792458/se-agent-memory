@@ -1,0 +1,36 @@
+
+    FROM aorwall/swe-bench-sphinx-doc_sphinx-testbed:7.1
+
+
+    ENV http_proxy=http://proxy.example.com:8118
+    ENV https_proxy=http://proxy.example.com:8118
+    ENV no_proxy=localhost,127.0.0.1,.example.com
+
+    RUN mkdir -p /home/swe-bench
+
+    WORKDIR /home/swe-bench
+
+    RUN mkdir -p /home/swe-bench/tools
+    RUN mkdir -p /home/swe-bench/ckg
+    RUN mkdir -p /home/swe-bench/ckg/db
+    RUN mkdir -p /home/swe-bench/lsp
+
+    # COPY lsp & RUN lsp
+    COPY tools/server/python_lsp_server /home/swe-bench/lsp
+
+    # COPY CKG & RUN CKG
+    COPY tools/server/ckg_server /home/swe-bench/ckg
+    COPY tools/build_ckg.py /home/swe-bench/ckg
+    COPY tools/ckg_client.py /home/swe-bench/ckg
+    COPY tools/protocol /home/swe-bench/ckg/protocol
+
+    SHELL ["conda", "run", "-n", "sphinx-doc__sphinx__7.1", "/bin/bash", "-c"]
+RUN pip install python-lsp-server grpcio-tools tree-sitter tree-sitter-python pylint requests patch
+
+    RUN echo "source $(conda info --base)/etc/profile.d/conda.sh" >> ~/.bashrc && \ 
+        echo "conda activate sphinx-doc__sphinx__7.1" >> ~/.bashrc && \
+        echo "export PATH=$PATH:/home/swe-bench/tools" >> ~/.bashrc 
+    WORKDIR /home/swe-bench/sphinx-doc__sphinx
+
+    ENTRYPOINT ["/bin/bash"]
+    

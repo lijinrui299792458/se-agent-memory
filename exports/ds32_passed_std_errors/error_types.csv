@@ -1,0 +1,2 @@
+﻿exception_type,result_val,count,share_pct
+openai.BadRequestError,nopatch,70,100.0
